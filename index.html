@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en" style="background:#061A2E;">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#061A2E">
+<title>zvikolabz: We design and launch websites for Zimbabwean businesses</title>
+<meta name="description" content="zvikolabz designs and launches websites, mobile apps and UI/UX for Zimbabwean businesses, churches and schools. See a free prototype first. Love it? We launch it.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="zvikolabz: We design and launch websites for Zimbabwean businesses">
+<meta property="og:description" content="See a free prototype of your website first. Love it? We finish it and launch it.">
+<meta property="og:url" content="https://zvikolabz.dev">
+<meta property="og:image" content="https://zvikolabz.dev/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="zvikolabz: We design and launch websites for Zimbabwean businesses">
+<meta name="twitter:description" content="See a free prototype of your website first. Love it? We finish it and launch it.">
+<meta name="twitter:image" content="https://zvikolabz.dev/og-image.png">
+<link rel="canonical" href="https://zvikolabz.dev/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "zvikolabz",
+  "url": "https://zvikolabz.dev",
+  "telephone": ["+12048907109", "+263779044050"],
+  "priceRange": "$200-$1500+",
+  "areaServed": { "@type": "Country", "name": "Zimbabwe" },
+  "address": { "@type": "PostalAddress", "addressLocality": "Harare", "addressCountry": "ZW" },
+  "description": "Web design, mobile app development and UI/UX design for businesses, churches and schools in Zimbabwe. Free prototype first.",
+  "makesOffer": [
+    { "@type": "Offer", "name": "Starter website", "price": "200", "priceCurrency": "USD" },
+    { "@type": "Offer", "name": "Professional website", "price": "350", "priceCurrency": "USD" },
+    { "@type": "Offer", "name": "Business + Care plan", "price": "60-85", "priceCurrency": "USD" },
+    { "@type": "Offer", "name": "E-commerce website", "price": "600", "priceCurrency": "USD" },
+    { "@type": "Offer", "name": "UI/UX Design Sprint", "price": "325", "priceCurrency": "USD" },
+    { "@type": "Offer", "name": "Mobile app development", "price": "1500", "priceCurrency": "USD" }
+  ]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='28' fill='%23061A2E'/%3E%3Cg fill='%2300A3FF' stroke='%2300A3FF' stroke-linejoin='round' stroke-width='6' transform='translate(60 60) scale(.9) translate(-60 -60)'%3E%3Cpath d='M26 28H94V46L66 56H26Z'/%3E%3Cpath d='M26 66H50V82H94V92H26Z'/%3E%3C/g%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#061A2E; --bg2:#08213B; --card:#0A2742; --line:rgba(255,255,255,.10);
+  --text:#F2F7FC; --dim:#9DB3C8; --blue:#00A3FF; --blue-soft:rgba(0,163,255,.14); --ink:#04121F;
+  --radius:20px;
+}
+*{ box-sizing:border-box; margin:0; padding:0; }
+html{ scroll-behavior:smooth; }
+body{ background:var(--bg); color:var(--text); font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif; line-height:1.6; -webkit-font-smoothing:antialiased; overflow-x:hidden; }
+a{ color:inherit; text-decoration:none; }
+img{ max-width:100%; height:auto; display:block; }
+.wrap{ width:100%; max-width:1160px; margin:0 auto; padding:0 24px; }
+section{ padding:96px 0; position:relative; }
+h1,h2,h3,h4{ letter-spacing:-.03em; line-height:1.08; font-weight:700; }
+h2{ font-size:clamp(2rem,4.2vw,3rem); }
+.eyebrow{ display:inline-block; font-size:.78rem; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--blue); margin-bottom:18px; }
+.sec-head{ max-width:640px; margin-bottom:48px; }
+.sec-head p{ color:var(--dim); margin-top:16px; font-size:1.05rem; }
+
+/* buttons */
+.btn{ display:inline-flex; align-items:center; justify-content:center; gap:10px; padding:14px 26px; border-radius:999px; font-weight:600; font-size:.98rem; border:1px solid transparent; transition:transform .2s ease, background .2s ease, box-shadow .2s ease, border-color .2s; cursor:pointer; white-space:nowrap; }
+.btn-primary{ background:var(--blue); color:var(--ink); box-shadow:0 10px 30px -10px rgba(0,163,255,.7); }
+.btn-primary:hover{ transform:translateY(-2px); background:#25B2FF; }
+.btn-ghost{ border-color:rgba(255,255,255,.28); color:var(--text); }
+.btn-ghost:hover{ border-color:var(--blue); background:var(--blue-soft); }
+.btn:focus-visible, a:focus-visible, summary:focus-visible, .tab-btn:focus-visible{ outline:3px solid var(--blue); outline-offset:3px; }
+
+/* nav */
+header{ position:sticky; top:0; z-index:50; background:rgba(6,26,46,.78); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border-bottom:1px solid var(--line); }
+nav{ display:flex; align-items:center; justify-content:space-between; height:72px; gap:16px; }
+.logo{ display:flex; align-items:center; gap:10px; font-weight:500; font-size:1.35rem; letter-spacing:-.04em; }
+.logo svg{ width:34px; height:34px; flex:none; }
+.nav-links{ display:flex; gap:30px; font-size:.95rem; color:var(--dim); font-weight:500; }
+.nav-links a:hover{ color:var(--text); }
+.nav-cta{ padding:10px 20px; font-size:.92rem; }
+
+/* hero */
+.hero{ padding:88px 0 72px; overflow:hidden; }
+.hero::before{ content:""; position:absolute; width:900px; height:900px; right:-260px; top:-300px; background:radial-gradient(circle, rgba(0,163,255,.30), transparent 62%); pointer-events:none; }
+.hero::after{ content:""; position:absolute; inset:0; background-image:radial-gradient(rgba(255,255,255,.07) 1px, transparent 1px); background-size:28px 28px; mask-image:linear-gradient(180deg,#000 0%,transparent 75%); -webkit-mask-image:linear-gradient(180deg,#000 0%,transparent 75%); pointer-events:none; }
+.hero-grid{ position:relative; z-index:1; display:grid; grid-template-columns:1.1fr .9fr; gap:56px; align-items:center; }
+.pill{ display:inline-flex; align-items:center; gap:10px; padding:8px 16px; border:1px solid rgba(0,163,255,.4); background:var(--blue-soft); border-radius:999px; font-size:.86rem; font-weight:600; color:#8FD3FF; margin-bottom:26px; }
+.pill i{ width:8px; height:8px; border-radius:50%; background:var(--blue); box-shadow:0 0 0 0 rgba(0,163,255,.7); animation:pulse 2s infinite; }
+@keyframes pulse{ 70%{ box-shadow:0 0 0 9px rgba(0,163,255,0);} 100%{ box-shadow:0 0 0 0 rgba(0,163,255,0);} }
+h1{ font-size:clamp(2.5rem,6vw,4.4rem); font-weight:800; }
+h1 em{ font-style:normal; color:var(--blue); }
+.lead{ margin-top:24px; font-size:1.15rem; color:var(--dim); max-width:540px; }
+.hero-cta{ display:flex; flex-wrap:wrap; gap:14px; margin-top:34px; }
+.hero-meta{ margin-top:30px; display:flex; flex-wrap:wrap; gap:10px 26px; color:var(--dim); font-size:.92rem; }
+.hero-meta span{ display:inline-flex; align-items:center; gap:8px; }
+.hero-meta svg{ width:18px; height:18px; color:var(--blue); flex:none; }
+
+/* hero mockup */
+.mock{ position:relative; }
+.browser{ background:var(--card); border:1px solid var(--line); border-radius:18px; box-shadow:0 40px 80px -30px rgba(0,0,0,.7), 0 0 0 1px rgba(0,163,255,.08); overflow:hidden; transform:rotate(-1.5deg); }
+.bar{ display:flex; align-items:center; gap:7px; padding:12px 16px; background:rgba(255,255,255,.04); border-bottom:1px solid var(--line); }
+.bar i{ width:10px; height:10px; border-radius:50%; background:rgba(255,255,255,.2); }
+.bar span{ margin-left:10px; flex:1; font-size:.76rem; color:var(--dim); background:rgba(255,255,255,.06); border-radius:999px; padding:4px 14px; }
+.scr{ padding:22px; display:grid; gap:14px; }
+.scr .hd{ height:12px; width:42%; border-radius:6px; background:rgba(255,255,255,.18); }
+.scr .big{ height:34px; width:78%; border-radius:8px; background:linear-gradient(90deg,var(--blue),#5CC8FF); }
+.scr .big2{ height:34px; width:56%; border-radius:8px; background:rgba(255,255,255,.14); margin-top:-4px; }
+.scr .ln{ height:9px; border-radius:5px; background:rgba(255,255,255,.1); }
+.scr .tiles{ display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:6px; }
+.scr .tiles div{ aspect-ratio:1/.8; border-radius:12px; background:linear-gradient(145deg,rgba(0,163,255,.28),rgba(255,255,255,.05)); border:1px solid var(--line); }
+.scr .wa{ display:inline-flex; width:max-content; align-items:center; gap:8px; margin-top:4px; padding:9px 16px; border-radius:999px; background:#22C55E; color:#04210F; font-size:.78rem; font-weight:700; }
+.phone{ position:absolute; right:-14px; bottom:-34px; width:128px; background:#0B2E4E; border:6px solid #0F3A60; border-radius:26px; padding:14px 10px 18px; box-shadow:0 30px 50px -20px rgba(0,0,0,.8); transform:rotate(5deg); }
+.phone .n{ width:36px; height:5px; border-radius:3px; background:rgba(255,255,255,.25); margin:0 auto 12px; }
+.phone .b1{ height:44px; border-radius:9px; background:linear-gradient(135deg,var(--blue),#5CC8FF); margin-bottom:8px; }
+.phone .b2{ height:7px; border-radius:4px; background:rgba(255,255,255,.18); margin-bottom:6px; }
+.phone .b3{ height:7px; width:70%; border-radius:4px; background:rgba(255,255,255,.1); margin-bottom:12px; }
+.phone .b4{ height:24px; border-radius:999px; background:#22C55E; }
+
+/* strip */
+.strip{ padding:0; }
+.strip .row{ display:flex; flex-wrap:wrap; justify-content:center; gap:12px 40px; padding:26px 24px; border-top:1px solid var(--line); border-bottom:1px solid var(--line); color:var(--dim); font-weight:600; font-size:.98rem; }
+.strip b{ color:var(--text); }
+.strip .sep{ color:var(--blue); }
+
+/* steps (free prototype) */
+.alt{ background:var(--bg2); }
+.cards3{ display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+.card{ background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:30px; transition:transform .3s ease, border-color .3s ease; }
+.card:hover{ transform:translateY(-4px); border-color:rgba(0,163,255,.45); }
+.num{ display:inline-flex; width:44px; height:44px; align-items:center; justify-content:center; border-radius:14px; background:var(--blue-soft); color:var(--blue); font-weight:700; margin-bottom:20px; }
+.card h3{ font-size:1.3rem; margin-bottom:10px; letter-spacing:-.02em; }
+.card p{ color:var(--dim); font-size:.98rem; }
+.free-note{ margin-top:30px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:18px; padding:22px 28px; border:1px dashed rgba(0,163,255,.5); border-radius:var(--radius); background:var(--blue-soft); }
+.free-note p{ font-weight:600; font-size:1.05rem; }
+
+/* who */
+.who{ display:grid; grid-template-columns:repeat(5,1fr); gap:16px; }
+.who .card{ padding:24px 20px; text-align:left; }
+.who svg{ width:30px; height:30px; color:var(--blue); margin-bottom:16px; }
+.who h4{ font-size:1.05rem; margin-bottom:8px; letter-spacing:-.01em; }
+.who p{ font-size:.9rem; color:var(--dim); line-height:1.5; }
+
+/* work */
+.work{ display:grid; grid-template-columns:1.25fr 1fr; gap:48px; align-items:center; }
+.shot{ border-radius:18px; overflow:hidden; border:1px solid var(--line); box-shadow:0 40px 80px -30px rgba(0,0,0,.7); background:var(--card); }
+.shot .bar{ padding:10px 14px; }
+.work h3{ font-size:clamp(1.6rem,3vw,2.2rem); margin-bottom:14px; }
+.work p{ color:var(--dim); margin-bottom:12px; }
+.tags{ display:flex; flex-wrap:wrap; gap:8px; margin:20px 0 0; }
+.tags span{ font-size:.8rem; font-weight:600; padding:6px 14px; border-radius:999px; background:var(--blue-soft); color:#8FD3FF; border:1px solid rgba(0,163,255,.3); }
+
+/* why get a website */
+.six{ display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+.six .card{ padding:26px; }
+.six h4{ font-size:1.1rem; margin-bottom:8px; letter-spacing:-.01em; }
+.six p{ color:var(--dim); font-size:.94rem; }
+
+/* pricing */
+.tabs{ display:inline-flex; padding:5px; border:1px solid var(--line); border-radius:999px; background:var(--card); margin-bottom:14px; }
+.tab-btn{ border:0; background:transparent; color:var(--dim); font:600 .95rem Inter,sans-serif; padding:10px 26px; border-radius:999px; cursor:pointer; transition:all .2s; }
+.tab-btn.active{ background:var(--blue); color:var(--ink); }
+.pay-note{ color:var(--dim); font-size:.88rem; margin-bottom:30px; }
+.pkg-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:18px; }
+.pkg-grid[data-panel="mobile"]{ grid-template-columns:repeat(2,minmax(0,420px)); }
+.pkg-grid[hidden]{ display:none; }
+.pkg{ position:relative; display:flex; flex-direction:column; background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:28px 24px; }
+.pkg.featured{ border-color:var(--blue); box-shadow:0 0 0 1px var(--blue), 0 30px 60px -30px rgba(0,163,255,.55); background:linear-gradient(180deg,rgba(0,163,255,.12),var(--card) 45%); }
+.pkg-tag{ font-size:.72rem; font-weight:700; letter-spacing:.14em; color:var(--blue); margin-bottom:14px; }
+.pkg h3{ font-size:1.35rem; letter-spacing:-.02em; margin-bottom:10px; }
+.price{ font-size:2.2rem; font-weight:800; letter-spacing:-.04em; line-height:1.1; margin-bottom:20px; }
+.price span{ display:block; margin-top:4px; font-size:.82rem; font-weight:500; color:var(--dim); letter-spacing:0; }
+.pkg ul{ list-style:none; display:grid; align-content:start; gap:10px; margin-bottom:24px; flex:1; }
+.pkg li{ position:relative; padding-left:26px; font-size:.93rem; color:#CFE0F0; }
+.pkg li::before{ content:""; position:absolute; left:0; top:.45em; width:14px; height:14px; border-radius:50%; background:var(--blue-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M4 7.2l2 2 4-4.4' fill='none' stroke='%2300A3FF' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/cover; }
+.pkg-cta{ display:block; text-align:center; padding:13px 18px; border-radius:999px; font-weight:600; font-size:.94rem; border:1px solid rgba(255,255,255,.25); transition:all .2s; }
+.pkg-cta:hover{ border-color:var(--blue); background:var(--blue-soft); }
+.featured .pkg-cta{ background:var(--blue); color:var(--ink); border-color:var(--blue); }
+.featured .pkg-cta:hover{ background:#25B2FF; }
+.pkg-terms{ margin-top:14px; text-align:center; font-size:.8rem; color:var(--dim); }
+
+/* how */
+.steps{ display:grid; grid-template-columns:repeat(5,1fr); gap:16px; counter-reset:s; }
+.step{ padding:24px 20px; border-top:2px solid var(--blue); background:linear-gradient(180deg,var(--blue-soft),transparent 70%); border-radius:0 0 var(--radius) var(--radius); }
+.step span{ font-size:.82rem; font-weight:700; color:var(--blue); letter-spacing:.1em; }
+.step h4{ font-size:1.1rem; margin:10px 0 8px; letter-spacing:-.01em; }
+.step p{ font-size:.9rem; color:var(--dim); line-height:1.55; }
+
+/* why */
+.four{ display:grid; grid-template-columns:repeat(4,1fr); gap:18px; }
+.four .card{ padding:26px 24px; }
+.four h4{ font-size:1.1rem; margin-bottom:10px; letter-spacing:-.01em; }
+.four p{ color:var(--dim); font-size:.92rem; }
+
+/* faq */
+.faq-list{ max-width:820px; display:grid; gap:12px; }
+details{ background:var(--card); border:1px solid var(--line); border-radius:16px; padding:0 24px; transition:border-color .2s; }
+details[open]{ border-color:rgba(0,163,255,.5); }
+summary{ list-style:none; cursor:pointer; padding:20px 0; font-weight:600; font-size:1.04rem; display:flex; justify-content:space-between; align-items:center; gap:16px; }
+summary::-webkit-details-marker{ display:none; }
+summary::after{ content:"+"; font-size:1.5rem; font-weight:400; color:var(--blue); transition:transform .25s; flex:none; }
+details[open] summary::after{ transform:rotate(45deg); }
+details p{ color:var(--dim); padding-bottom:22px; }
+
+/* cta */
+.cta{ padding:40px 0 96px; }
+.cta-box{ position:relative; overflow:hidden; text-align:center; padding:72px 28px; border-radius:28px; background:linear-gradient(135deg,#0A3A66,#0A2742 60%); border:1px solid rgba(0,163,255,.4); }
+.cta-box::before{ content:""; position:absolute; width:520px; height:520px; left:50%; top:-300px; transform:translateX(-50%); background:radial-gradient(circle,rgba(0,163,255,.45),transparent 65%); }
+.cta-box > *{ position:relative; }
+.cta-box h2{ max-width:700px; margin:0 auto 14px; }
+.cta-box p{ color:var(--dim); margin-bottom:30px; font-size:1.05rem; }
+.cta-btns{ display:flex; flex-wrap:wrap; gap:14px; justify-content:center; }
+
+/* footer */
+footer{ border-top:1px solid var(--line); padding:44px 0; color:var(--dim); font-size:.92rem; }
+.foot{ display:flex; flex-wrap:wrap; gap:28px; justify-content:space-between; align-items:flex-start; }
+.foot .logo{ color:var(--text); margin-bottom:10px; }
+.foot-links{ display:grid; gap:8px; }
+.foot-links a:hover{ color:var(--text); }
+
+/* reveal */
+.js .reveal{ opacity:0; transform:translateY(22px); transition:opacity .8s cubic-bezier(.22,.7,.2,1), transform .8s cubic-bezier(.22,.7,.2,1); }
+.js .reveal.in{ opacity:1; transform:none; }
+@media (prefers-reduced-motion:reduce){ html{ scroll-behavior:auto; } .js .reveal{ opacity:1; transform:none; transition:none; } .pill i{ animation:none; } .btn, .card{ transition:none; } }
+
+/* responsive */
+@media (max-width:1040px){
+  .pkg-grid{ grid-template-columns:repeat(2,1fr); }
+  .who{ grid-template-columns:repeat(3,1fr); }
+  .steps{ grid-template-columns:repeat(3,1fr); }
+  .four{ grid-template-columns:repeat(2,1fr); }
+}
+@media (max-width:860px){
+  section{ padding:72px 0; }
+  .hero{ padding:56px 0 60px; }
+  .hero-grid{ grid-template-columns:1fr; gap:48px; }
+  .mock{ max-width:460px; margin:0 auto; padding-bottom:30px; width:100%; }
+  .nav-links{ display:none; }
+  .cards3{ grid-template-columns:1fr; }
+  .six{ grid-template-columns:repeat(2,1fr); }
+  .work{ grid-template-columns:1fr; gap:32px; }
+}
+@media (max-width:620px){
+  .wrap{ padding:0 18px; }
+  .logo{ font-size:1.2rem; }
+  .nav-cta{ padding:9px 16px; font-size:.86rem; }
+  .pkg-grid, .pkg-grid[data-panel="mobile"]{ grid-template-columns:1fr; }
+  .who{ grid-template-columns:repeat(2,1fr); }
+  .steps{ grid-template-columns:1fr; }
+  .four, .six{ grid-template-columns:1fr; }
+  .hero-cta .btn{ width:100%; }
+  .cta-btns .btn{ width:100%; }
+  .phone{ right:-4px; width:108px; }
+  .cta-box{ padding:56px 20px; }
+  .free-note{ padding:20px; }
+}
+@media (max-width:380px){ .who{ grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js');</script>
+
+<header>
+  <nav class="wrap" aria-label="Main">
+    <a class="logo" href="#top" aria-label="zvikolabz home">
+      <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g fill="#00A3FF" stroke="#00A3FF" stroke-linejoin="round" stroke-width="6"><path d="M26 28H94V46L66 56H26Z"/><path d="M26 66H50V82H94V92H26Z"/></g></svg>
+      zvikolabz
+    </a>
+    <div class="nav-links">
+      <a href="#prototype">Free prototype</a>
+      <a href="#packages">Pricing</a>
+      <a href="#how">How it works</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <a class="btn btn-primary nav-cta" href="https://wa.me/12048907109?text=Hi%20zvikolabz%21" target="_blank" rel="noopener">Message us</a>
+  </nav>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="pill"><i></i> Free prototype before you pay</div>
+      <h1>We design and launch <em>websites</em> for Zimbabwean businesses.</h1>
+      <p class="lead">See your website first, free. Love it? We finish it and launch it. We also build mobile apps and UI/UX designs, and we stay around after launch so your site never disappears.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="https://wa.me/12048907109?text=Hi%20zvikolabz%21%20I%27d%20like%20a%20free%20prototype." target="_blank" rel="noopener">Get my free prototype</a>
+        <a class="btn btn-ghost" href="tel:+263779044050">Call 0779 044 050</a>
+      </div>
+      <div class="hero-meta">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>No pressure</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>Fixed prices</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>WhatsApp support</span>
+      </div>
+    </div>
+
+    <div class="mock reveal" aria-hidden="true">
+      <div class="browser">
+        <div class="bar"><i></i><i></i><i></i><span>yourbusiness.co.zw</span></div>
+        <div class="scr">
+          <div class="hd"></div>
+          <div class="big"></div>
+          <div class="big2"></div>
+          <div class="ln" style="width:90%"></div>
+          <div class="ln" style="width:70%"></div>
+          <div class="wa">WhatsApp us</div>
+          <div class="tiles"><div></div><div></div><div></div></div>
+        </div>
+      </div>
+      <div class="phone">
+        <div class="n"></div><div class="b1"></div><div class="b2"></div><div class="b3"></div><div class="b4"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="strip">
+  <div class="wrap row">
+    <span><b>Website design</b></span><span class="sep">•</span>
+    <span><b>Launch and hosting</b></span><span class="sep">•</span>
+    <span><b>Mobile apps</b></span><span class="sep">•</span>
+    <span><b>UI/UX design</b></span>
+  </div>
+</div>
+
+<section id="prototype">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Free prototype</span>
+      <h2>See it before you pay for it.</h2>
+      <p>Most people have never seen a website made for their own business. We fix that first.</p>
+    </div>
+    <div class="cards3">
+      <div class="card reveal"><div class="num">1</div><h3>Message us</h3><p>Send a WhatsApp with your business name and what you do. No forms, no long calls.</p></div>
+      <div class="card reveal"><div class="num">2</div><h3>Get your free prototype</h3><p>We design a prototype of your website and send it to you. You look at it on your own phone.</p></div>
+      <div class="card reveal"><div class="num">3</div><h3>Love it? We launch it</h3><p>Happy with it? We finish the website and launch it. Not for you? You owe us nothing.</p></div>
+    </div>
+    <div class="free-note reveal">
+      <p>The prototype is free. No deposit. No obligation.</p>
+      <a class="btn btn-primary" href="https://wa.me/12048907109?text=Hi%20zvikolabz%21%20I%27d%20like%20a%20free%20prototype." target="_blank" rel="noopener">Ask for mine</a>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Who we build for</span>
+      <h2>Made for how Zimbabwe does business.</h2>
+      <p>If customers ask you questions on WhatsApp all day, a website can answer most of them for you.</p>
+    </div>
+    <div class="who">
+      <div class="card reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h16l-1.2 11H5.2z"/><path d="M8 8a4 4 0 0 1 8 0"/></svg><h4>Shops and sellers</h4><p>Prices, photos and an order button on one link.</p></div>
+      <div class="card reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.1 15.9M14.5 14.5L20 20M8.1 8.1L12 12"/></svg><h4>Salons and barbers</h4><p>Show your work, your prices and take bookings.</p></div>
+      <div class="card reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg><h4>Guesthouses and lodges</h4><p>Rooms, location and a WhatsApp booking button.</p></div>
+      <div class="card reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v5M10 5.5h4"/><path d="M6 21V12l6-4 6 4v9z"/><path d="M10 21v-4h4v4"/></svg><h4>Churches and schools</h4><p>Events, announcements and information in one place.</p></div>
+      <div class="card reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><h4>Events and venues</h4><p>Show your space and let people ask for dates.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Why get a website</span>
+      <h2>Your business, open all day, every day.</h2>
+    </div>
+    <div class="six">
+      <div class="card reveal"><h4>24/7 availability</h4><p>Your business stays open online around the clock, so customers can browse or buy even when your doors are closed.</p></div>
+      <div class="card reveal"><h4>Built-in credibility</h4><p>A clean, professional site shows customers that your business is legitimate, established and trustworthy.</p></div>
+      <div class="card reveal"><h4>Wider reach</h4><p>Anyone, anywhere can find your business, which breaks local limits and opens doors to new customers.</p></div>
+      <div class="card reveal"><h4>Cost-effective marketing</h4><p>Search engine optimisation and good content bring in long-term traffic more cheaply than print or TV ads.</p></div>
+      <div class="card reveal"><h4>Saves you time</h4><p>An FAQ page, price list and contact form answer the same customer questions for you, instantly.</p></div>
+      <div class="card reveal"><h4>Customer insights</h4><p>Analytics show what visitors do, so you can improve your products, services and marketing.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="packages">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Pricing</span>
+      <h2>Pricing, in plain numbers.</h2>
+      <p>Web, app and design work are priced separately, so you only pay for what you need. Deposit terms are on every plan, so there are no surprises later.</p>
+    </div>
+
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="web" role="tab" aria-selected="true">Web</button>
+      <button class="tab-btn" data-tab="mobile" role="tab" aria-selected="false">Mobile app</button>
+    </div>
+    <p class="pay-note">Accepted: EcoCash, bank transfer and cash (USD). Invoiced in USD. Every project starts with a free prototype.</p>
+
+    <div class="pkg-grid" data-panel="web">
+      <div class="pkg featured reveal">
+        <div class="pkg-tag">MOST POPULAR</div>
+        <h3>Business + Care</h3>
+        <div class="price">$60&ndash;85 <span>per month, 12-month minimum</span></div>
+        <ul>
+          <li>Full build, zero upfront cost</li>
+          <li>Hosting and updates included</li>
+          <li>WhatsApp support, ongoing</li>
+          <li>Content changes, same week</li>
+          <li>Uptime monitoring and monthly status update</li>
+          <li>Google Business Profile setup</li>
+        </ul>
+        <a class="pkg-cta" href="https://wa.me/12048907109?text=Hi%20zvikolabz%21%20I%27m%20interested%20in%20the%20Business%20%2B%20Care%20plan%20%28%2460-85/mo%29." target="_blank" rel="noopener">Start a plan</a>
+        <div class="pkg-terms">$0 deposit</div>
+      </div>
+
+      <div class="pkg reveal">
+        <div class="pkg-tag">STARTER</div>
+        <h3>Get online</h3>
+        <div class="price">$200 <span>once-off</span></div>
+        <ul>
+          <li>Up to 5 pages</li>
+          <li>Mobile-first template</li>
+          <li>.co.zw domain, year 1</li>
+          <li>WhatsApp contact button</li>
+          <li>1 revision round</li>
+          <li>Google Business Profile setup</li>
+        </ul>
+        <a class="pkg-cta" href="https://wa.me/12048907109?text=Hi%20zvikolabz%21%20I%27m%20interested%20in%20the%20Starter%20package%20%28Get%20online%20%24200%29." target="_blank" rel="noopener">Choose Starter</a>
+        <div class="pkg-terms">50% deposit</div>
+      </div>
+
+      <div class="pkg reveal">
+        <div class="pkg-tag">PROFESSIONAL</div>
+        <h3>Custom build</h3>
+        <div class="price">$350 <span>once-off</span></div>
+        <ul>
+          <li>Custom design, up to 10 pages</li>
+          <li>Basic SEO setup</li>
+          <li>Business email address</li>
+          <li>1 revision round</li>
+          <li>Social share preview optimisation</li>
+          <li>Google Business Profile setup</li>
+        </ul>
+        <a class="pkg-cta" href="https://wa.me/12048907109?text=Hi%20zvikolabz%21%20I%27m%20interested%20in%20the%20Professional%20package%20%28Custom%20build%20%24350%29." target="_blank" rel="noopener">Choose Professional</a>
+        <div class="pkg-terms">50% deposit</div>
+      </div>
+
+      <div class="pkg reveal">
+        <div class="pkg-tag">E-COMMERCE</div>
+        <h3>Sell online</h3>
+        <div class="price">$600+ <span>once-off</span></div>
+        <ul>
+          <li>Product catalogue</li>
+          <li>EcoCash and bank transfer checkout</li>
+          <li>Basic inventory tracking</li>
+          <li>WhatsApp order alerts</li>
+          <li>Google Business Profile setup</li>
+        </ul>
+        <a class="pkg-cta" href="https://wa.me/12048907109?text=Hi%20zvikolabz%21%20I%27m%20interested%20in%20the%20E-commerce%20package%20%28Sell%20online%20%24600%2B%29." target="_blank" rel="noopener">Ask about e-commerce</a>
+        <div class="pkg-terms">40% deposit &middot; 3 milestones</div>
+      </div>
+    </div>
+
+    <div class="pkg-grid" data-panel="mobile" hidden>
+      <div class="pkg reveal">
+        <div class="pkg-tag">DESIGN SPRINT</div>
+        <h3>UI/UX prototype</h3>
+        <div class="price">$325 <span>once-off</span></div>
+        <ul>
+          <li>Up to 6 screens</li>
+          <li>Wireframes and user flow</li>
+          <li>Clickable Figma prototype</li>
+          <li>3&ndash;5 day turnaround</li>
+          <li>User feedback round (2&ndash;3 users)</li>
+        </ul>
+        <a class="pkg-cta" href="https://wa.me/12048907109?text=Hi%20zvikolabz%21%20I%27m%20interested%20in%20the%20Design%20Sprint%20package%20%28UI/UX%20prototype%20%24325%29." target="_blank" rel="noopener">Start a design sprint</a>
+        <div class="pkg-terms">50% deposit</div>
+      </div>
+
+      <div class="pkg featured reveal">
+        <div class="pkg-tag">MOBILE APP</div>
+        <h3>iOS and Android</h3>
+        <div class="price">$1,500+ <span>scoped per project</span></div>
+        <ul>
+          <li>Up to 10 screens</li>
+          <li>UX design included</li>
+          <li>Native or cross-platform build</li>
+          <li>App store submission</li>
+          <li>Extra screens from $60 each</li>
+          <li>30-day free bug-fix window</li>
+        </ul>
+        <a class="pkg-cta" href="https://wa.me/12048907109?text=Hi%20zvikolabz%21%20I%27m%20interested%20in%20the%20Mobile%20App%20package%20%28iOS%20%26%20Android%20%241%2C500%2B%29." target="_blank" rel="noopener">Ask about mobile</a>
+        <div class="pkg-terms">30% &middot; 30% &middot; 40% milestones</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">How it works</span>
+      <h2>How a project actually runs.</h2>
+      <p>Five steps, start to finish. You always know which one you are on.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><span>01</span><h4>Message us</h4><p>Send a WhatsApp with what you need. No forms, no calls required.</p></div>
+      <div class="step reveal"><span>02</span><h4>10-minute discovery</h4><p>We ask what your customers actually need to see and do on the site.</p></div>
+      <div class="step reveal"><span>03</span><h4>Free prototype and quote</h4><p>You see your prototype, then get one page, one number and a clear deposit split.</p></div>
+      <div class="step reveal"><span>04</span><h4>Build and launch</h4><p>Delivered in 5&ndash;10 days, with a walkthrough video so you know how it works.</p></div>
+      <div class="step reveal"><span>05</span><h4>Ongoing care</h4><p>We check in at 30 days. After that, we are one WhatsApp message away.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="why">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Why zvikolabz</span>
+      <h2>Why businesses choose us.</h2>
+    </div>
+    <div class="four">
+      <div class="card reveal"><h4>We don't vanish</h4><p>Every build includes a support line that is still answered a year later, not just at delivery.</p></div>
+      <div class="card reveal"><h4>Fixed prices, no surprises</h4><p>You get one number before work starts. What we quote is what you pay.</p></div>
+      <div class="card reveal"><h4>Built for how you work</h4><p>WhatsApp for updates, EcoCash for payment. No new apps to learn.</p></div>
+      <div class="card reveal"><h4>We think beyond the build</h4><p>We are trained as business and data analysts as well as developers, so we help read your numbers and customers, then build what moves your business forward.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">FAQ</span>
+      <h2>Questions people actually ask.</h2>
+    </div>
+    <div class="faq-list">
+      <details class="reveal"><summary>Is the prototype really free?</summary><p>Yes. We design a prototype of your website at no cost and with no obligation. You only pay if you love it and want us to finish and launch it.</p></details>
+      <details class="reveal"><summary>Do you accept EcoCash and bank transfer?</summary><p>Yes. EcoCash and bank transfer are the default ways to pay. We invoice and are paid in USD.</p></details>
+      <details class="reveal"><summary>Do I have to pay everything upfront?</summary><p>No. Starter, Professional and the Design Sprint start with a 50% deposit and the balance on delivery. E-commerce and Mobile App use milestone payments instead. Business + Care needs no deposit at all.</p></details>
+      <details class="reveal"><summary>What if I'm not happy with the design?</summary><p>Every package includes at least one revision round before final delivery. We work from a written brief you approve upfront, so the final result should already match what you asked for.</p></details>
+      <details class="reveal"><summary>How fast is delivery?</summary><p>Design Sprint: 3&ndash;5 days. Starter and Professional sites: 5&ndash;10 business days. E-commerce and Mobile App timelines are scoped per project once we know the full brief.</p></details>
+      <details class="reveal"><summary>What happens after my site or app launches?</summary><p>Every project includes 30 days of support after delivery. Business + Care clients get ongoing hosting, updates and WhatsApp support built into the plan for as long as it is active.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <div class="cta-box reveal">
+      <h2>Ready to stop relying on a Facebook page?</h2>
+      <p>Send a message and get your free prototype. Most quotes go out the same day.</p>
+      <div class="cta-btns">
+        <a class="btn btn-primary" href="https://wa.me/12048907109?text=Hi%20zvikolabz%21%20I%27d%20like%20a%20free%20prototype." target="_blank" rel="noopener">WhatsApp +1 204 890 7109</a>
+        <a class="btn btn-ghost" href="tel:+263779044050">Call 0779 044 050</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <div class="logo"><svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g fill="#00A3FF" stroke="#00A3FF" stroke-linejoin="round" stroke-width="6"><path d="M26 28H94V46L66 56H26Z"/><path d="M26 66H50V82H94V92H26Z"/></g></svg>zvikolabz</div>
+      <p>We design and launch websites for Zimbabwean businesses.<br>&copy; 2026 zvikolabz &middot; Harare, Zimbabwe</p>
+    </div>
+    <div class="foot-links">
+      <a href="https://wa.me/12048907109" target="_blank" rel="noopener">WhatsApp: +1 204 890 7109</a>
+      <a href="tel:+263779044050">Call or WhatsApp: 0779 044 050</a>
+      <a href="https://zvikolabz.dev">zvikolabz.dev</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  (function(){
+    const els = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window)) { els.forEach(e => e.classList.add('in')); return; }
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+    }, { threshold: 0.12 });
+    els.forEach(e => io.observe(e));
+  })();
+
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => { b.classList.remove('active'); b.setAttribute('aria-selected','false'); });
+      btn.classList.add('active'); btn.setAttribute('aria-selected','true');
+      document.querySelectorAll('.pkg-grid[data-panel]').forEach(panel => {
+        const show = panel.dataset.panel === btn.dataset.tab;
+        panel.hidden = !show;
+        if (show) panel.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
+      });
+    });
+  });
+</script>
+</body>
+</html>
