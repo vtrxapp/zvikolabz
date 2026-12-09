@@ -49,6 +49,7 @@
 *{ box-sizing:border-box; margin:0; padding:0; }
 html{ scroll-behavior:smooth; }
 body{ background:var(--bg); color:var(--text); font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif; line-height:1.6; -webkit-font-smoothing:antialiased; overflow-x:hidden; }
+#bgCanvas{ position:fixed; inset:0; z-index:-1; display:block; pointer-events:none; }
 a{ color:inherit; text-decoration:none; }
 img{ max-width:100%; height:auto; display:block; }
 .wrap{ width:100%; max-width:1160px; margin:0 auto; padding:0 24px; }
@@ -100,6 +101,18 @@ nav{ display:flex; align-items:center; justify-content:space-between; height:72p
 @keyframes pulse{ 70%{ box-shadow:0 0 0 9px rgba(0,163,255,0);} 100%{ box-shadow:0 0 0 0 rgba(0,163,255,0);} }
 h1{ font-size:clamp(2.5rem,6vw,4.2rem); font-weight:800; }
 h1 em{ font-style:normal; color:var(--blue); }
+.type-output{ display:none; }
+.type-output em{ font-style:normal; color:var(--blue); }
+.type-caret{ display:none; }
+.js #heroTitle .type-source{ position:absolute; width:1px; height:1px; overflow:hidden; white-space:nowrap; clip:rect(0,0,0,0); }
+.js #heroTitle .type-output{ display:inline; }
+.js #heroTitle .type-caret{ display:inline-block; width:3px; height:.82em; margin-left:2px; background:var(--blue); vertical-align:-.08em; animation:caretBlink .9s step-end infinite; }
+.js #heroTitle.type-done .type-caret{ opacity:0; transition:opacity .6s ease .4s; }
+@keyframes caretBlink{ 0%,100%{ opacity:1; } 50%{ opacity:0; } }
+@media (prefers-reduced-motion:reduce){
+  .js #heroTitle .type-source{ position:static; width:auto; height:auto; overflow:visible; white-space:normal; clip:auto; }
+  .js #heroTitle .type-output, .js #heroTitle .type-caret{ display:none; }
+}
 .lead{ margin-top:24px; font-size:1.15rem; color:var(--dim); max-width:540px; }
 .hero-cta{ display:flex; flex-wrap:wrap; gap:14px; margin-top:34px; }
 .hero-meta{ margin-top:30px; display:flex; flex-wrap:wrap; gap:10px 26px; color:var(--dim); font-size:.92rem; }
@@ -338,6 +351,8 @@ a.chat-wa-btn{ display:inline-flex; align-items:center; gap:8px; margin-top:4px;
 <body>
 <script>document.documentElement.classList.add('js');</script>
 
+<canvas id="bgCanvas" aria-hidden="true"></canvas>
+
 <header>
   <nav class="wrap" aria-label="Main">
     <a class="logo" href="#top" aria-label="ZvikoLabz home">
@@ -382,7 +397,7 @@ a.chat-wa-btn{ display:inline-flex; align-items:center; gap:8px; margin-top:4px;
   <div class="wrap hero-grid">
     <div>
       <div class="pill"><i></i> Free website prototype &mdash; no obligation</div>
-      <h1>Helping your business grow with <em>smarter technology</em>.</h1>
+      <h1 id="heroTitle"><span class="type-source" id="heroTypeSource">Helping your business grow with <em>smarter technology</em>.</span><span class="type-output" id="heroTypeOutput" aria-hidden="true"></span><span class="type-caret" aria-hidden="true"></span></h1>
       <p class="lead">We help businesses attract more customers, save time and make running the business easier &mdash; using simple, practical technology. No confusing tech talk. Just real results.</p>
       <div class="hero-cta">
         <button class="btn btn-primary" type="button" data-open-chat>Let's Talk</button>
@@ -898,6 +913,142 @@ a.chat-wa-btn{ display:inline-flex; align-items:center; gap:8px; margin-top:4px;
       entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
     }, { threshold: 0.12 });
     els.forEach(e => io.observe(e));
+  })();
+
+  /* particle network background: reacts to scroll and clicks */
+  (function(){
+    const canvas = document.getElementById('bgCanvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    let w, h, pts, lastScrollY = window.scrollY, ripples = [];
+
+    function resize(){
+      w = canvas.width = window.innerWidth;
+      h = canvas.height = window.innerHeight;
+    }
+
+    function makePoints(){
+      const count = Math.max(36, Math.min(Math.round((w * h) / 22000), 90));
+      pts = Array.from({ length: count }, () => ({
+        x: Math.random() * w, y: Math.random() * h,
+        vx: (Math.random() - 0.5) * 0.3, vy: (Math.random() - 0.5) * 0.3
+      }));
+    }
+
+    function drawStatic(){
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = 'rgba(0,163,255,0.55)';
+      for (const p of pts){ ctx.beginPath(); ctx.arc(p.x, p.y, 1.4, 0, Math.PI * 2); ctx.fill(); }
+    }
+
+    resize();
+    makePoints();
+
+    if (reduce){
+      drawStatic();
+      window.addEventListener('resize', () => { resize(); makePoints(); drawStatic(); });
+      return;
+    }
+
+    let scrollGust = 0;
+
+    function onScroll(){
+      const y = window.scrollY;
+      scrollGust += Math.max(-6, Math.min(6, (y - lastScrollY) * 0.06));
+      lastScrollY = y;
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    function onPress(e){
+      const x = e.clientX, y = e.clientY;
+      if (typeof x !== 'number' || typeof y !== 'number') return;
+      ripples.push({ x, y, start: performance.now() });
+      for (const p of pts){
+        const dx = p.x - x, dy = p.y - y;
+        const d = Math.sqrt(dx * dx + dy * dy) || 1;
+        if (d < 220){
+          const force = (1 - d / 220) * 2.2;
+          p.vx += (dx / d) * force;
+          p.vy += (dy / d) * force;
+        }
+      }
+    }
+    window.addEventListener('pointerdown', onPress);
+
+    function step(){
+      ctx.clearRect(0, 0, w, h);
+
+      scrollGust *= 0.9;
+
+      for (const p of pts){
+        p.x += p.vx + scrollGust * 0.15;
+        p.y += p.vy;
+        p.vx *= 0.985; p.vy *= 0.985;
+        if (p.x < 0) { p.x = 0; p.vx *= -1; } else if (p.x > w) { p.x = w; p.vx *= -1; }
+        if (p.y < 0) { p.y = 0; p.vy *= -1; } else if (p.y > h) { p.y = h; p.vy *= -1; }
+      }
+
+      for (let i = 0; i < pts.length; i++){
+        for (let j = i + 1; j < pts.length; j++){
+          const dx = pts[i].x - pts[j].x, dy = pts[i].y - pts[j].y;
+          const d = Math.sqrt(dx * dx + dy * dy);
+          if (d < 130){
+            ctx.strokeStyle = 'rgba(0,163,255,' + (0.22 * (1 - d / 130)) + ')';
+            ctx.lineWidth = 1;
+            ctx.beginPath(); ctx.moveTo(pts[i].x, pts[i].y); ctx.lineTo(pts[j].x, pts[j].y); ctx.stroke();
+          }
+        }
+      }
+
+      ctx.fillStyle = 'rgba(0,163,255,0.6)';
+      for (const p of pts){ ctx.beginPath(); ctx.arc(p.x, p.y, 1.4, 0, Math.PI * 2); ctx.fill(); }
+
+      const now = performance.now();
+      ripples = ripples.filter(r => now - r.start < 700);
+      for (const r of ripples){
+        const t = (now - r.start) / 700;
+        ctx.strokeStyle = 'rgba(0,163,255,' + (0.5 * (1 - t)) + ')';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.arc(r.x, r.y, t * 160, 0, Math.PI * 2); ctx.stroke();
+      }
+
+      requestAnimationFrame(step);
+    }
+
+    window.addEventListener('resize', () => { resize(); makePoints(); });
+    requestAnimationFrame(step);
+  })();
+
+  /* hero heading typing animation */
+  (function(){
+    const source = document.getElementById('heroTypeSource');
+    const output = document.getElementById('heroTypeOutput');
+    const title = document.getElementById('heroTitle');
+    if (!source || !output || !title) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const segs = [];
+    source.childNodes.forEach(node => {
+      if (node.nodeType === 3 && node.textContent) segs.push({ text: node.textContent, tag: null });
+      else if (node.nodeType === 1) segs.push({ text: node.textContent, tag: node.tagName.toLowerCase() });
+    });
+
+    let segIdx = 0, charIdx = 0, currentEl = null;
+    function step(){
+      if (segIdx >= segs.length){ title.classList.add('type-done'); return; }
+      const seg = segs[segIdx];
+      if (charIdx === 0){
+        currentEl = seg.tag === 'em' ? document.createElement('em') : document.createTextNode('');
+        output.appendChild(currentEl);
+      }
+      charIdx++;
+      currentEl.textContent = seg.text.slice(0, charIdx);
+      if (charIdx >= seg.text.length){ segIdx++; charIdx = 0; }
+      setTimeout(step, 32 + Math.random() * 42);
+    }
+    setTimeout(step, 400);
   })();
 
   /* subtle hero mockup tilt on pointer move */
