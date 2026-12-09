@@ -96,8 +96,9 @@ nav{ display:flex; align-items:center; justify-content:space-between; height:72p
 .hero::before{ content:""; position:absolute; width:900px; height:900px; right:-260px; top:-300px; background:radial-gradient(circle, rgba(0,163,255,.30), transparent 62%); pointer-events:none; }
 .hero::after{ content:""; position:absolute; inset:0; background-image:radial-gradient(rgba(255,255,255,.07) 1px, transparent 1px); background-size:28px 28px; mask-image:linear-gradient(180deg,#000 0%,transparent 75%); -webkit-mask-image:linear-gradient(180deg,#000 0%,transparent 75%); pointer-events:none; }
 .hero-grid{ position:relative; z-index:1; display:grid; grid-template-columns:1.1fr .9fr; gap:56px; align-items:center; }
-.pill{ display:inline-flex; align-items:center; gap:10px; padding:8px 16px; border:1px solid rgba(0,163,255,.4); background:var(--blue-soft); border-radius:999px; font-size:.86rem; font-weight:600; color:#8FD3FF; margin-bottom:26px; }
+.pill{ display:inline-flex; align-items:center; gap:10px; padding:8px 16px; border:1px solid rgba(0,163,255,.5); background:var(--blue-soft); border-radius:999px; font-size:.86rem; font-weight:600; color:#8FD3FF; margin-bottom:26px; animation:pillGlow 2.6s ease-in-out infinite; }
 .pill i{ width:8px; height:8px; border-radius:50%; background:var(--blue); box-shadow:0 0 0 0 rgba(0,163,255,.7); animation:pulse 2s infinite; }
+@keyframes pillGlow{ 0%,100%{ box-shadow:0 0 0 0 rgba(0,163,255,.15), 0 0 14px 0 rgba(0,163,255,.1); } 50%{ box-shadow:0 0 0 4px rgba(0,163,255,.08), 0 0 26px 4px rgba(0,163,255,.35); } }
 @keyframes pulse{ 70%{ box-shadow:0 0 0 9px rgba(0,163,255,0);} 100%{ box-shadow:0 0 0 0 rgba(0,163,255,0);} }
 h1{ font-size:clamp(2.5rem,6vw,4.2rem); font-weight:800; }
 h1 em{ font-style:normal; color:var(--blue); }
@@ -229,7 +230,7 @@ footer{ border-top:1px solid var(--line); padding:44px 0; color:var(--dim); font
 /* reveal */
 .js .reveal{ opacity:0; transform:translateY(22px); transition:opacity .8s cubic-bezier(.22,.7,.2,1), transform .8s cubic-bezier(.22,.7,.2,1); }
 .js .reveal.in{ opacity:1; transform:none; }
-@media (prefers-reduced-motion:reduce){ html{ scroll-behavior:auto; } .js .reveal{ opacity:1; transform:none; transition:none; } .pill i{ animation:none; } .btn, .card{ transition:none; } }
+@media (prefers-reduced-motion:reduce){ html{ scroll-behavior:auto; } .js .reveal{ opacity:1; transform:none; transition:none; } .pill, .pill i{ animation:none; } .btn, .card{ transition:none; } }
 
 /* careers */
 .job{ display:grid; grid-template-columns:1.25fr 1fr; gap:24px; align-items:start; }
@@ -396,7 +397,7 @@ a.chat-wa-btn{ display:inline-flex; align-items:center; gap:8px; margin-top:4px;
 <section class="hero">
   <div class="wrap hero-grid">
     <div>
-      <div class="pill"><i></i> Free website prototype &mdash; no obligation</div>
+      <div class="pill"><i></i> Free website prototype</div>
       <h1 id="heroTitle"><span class="type-source" id="heroTypeSource">Helping your business grow with <em>smarter technology</em>.</span><span class="type-output" id="heroTypeOutput" aria-hidden="true"></span><span class="type-caret" aria-hidden="true"></span></h1>
       <p class="lead">We help businesses attract more customers, save time and make running the business easier &mdash; using simple, practical technology. No confusing tech talk. Just real results.</p>
       <div class="hero-cta">
@@ -930,17 +931,17 @@ a.chat-wa-btn{ display:inline-flex; align-items:center; gap:8px; margin-top:4px;
     }
 
     function makePoints(){
-      const count = Math.max(36, Math.min(Math.round((w * h) / 22000), 90));
+      const count = Math.max(55, Math.min(Math.round((w * h) / 13000), 140));
       pts = Array.from({ length: count }, () => ({
         x: Math.random() * w, y: Math.random() * h,
-        vx: (Math.random() - 0.5) * 0.3, vy: (Math.random() - 0.5) * 0.3
+        vx: (Math.random() - 0.5) * 0.35, vy: (Math.random() - 0.5) * 0.35
       }));
     }
 
     function drawStatic(){
       ctx.clearRect(0, 0, w, h);
-      ctx.fillStyle = 'rgba(0,163,255,0.55)';
-      for (const p of pts){ ctx.beginPath(); ctx.arc(p.x, p.y, 1.4, 0, Math.PI * 2); ctx.fill(); }
+      ctx.fillStyle = 'rgba(0,163,255,0.85)';
+      for (const p of pts){ ctx.beginPath(); ctx.arc(p.x, p.y, 2.2, 0, Math.PI * 2); ctx.fill(); }
     }
 
     resize();
@@ -994,16 +995,16 @@ a.chat-wa-btn{ display:inline-flex; align-items:center; gap:8px; margin-top:4px;
         for (let j = i + 1; j < pts.length; j++){
           const dx = pts[i].x - pts[j].x, dy = pts[i].y - pts[j].y;
           const d = Math.sqrt(dx * dx + dy * dy);
-          if (d < 130){
-            ctx.strokeStyle = 'rgba(0,163,255,' + (0.22 * (1 - d / 130)) + ')';
+          if (d < 165){
+            ctx.strokeStyle = 'rgba(0,163,255,' + (0.4 * (1 - d / 165)) + ')';
             ctx.lineWidth = 1;
             ctx.beginPath(); ctx.moveTo(pts[i].x, pts[i].y); ctx.lineTo(pts[j].x, pts[j].y); ctx.stroke();
           }
         }
       }
 
-      ctx.fillStyle = 'rgba(0,163,255,0.6)';
-      for (const p of pts){ ctx.beginPath(); ctx.arc(p.x, p.y, 1.4, 0, Math.PI * 2); ctx.fill(); }
+      ctx.fillStyle = 'rgba(0,163,255,0.9)';
+      for (const p of pts){ ctx.beginPath(); ctx.arc(p.x, p.y, 2.2, 0, Math.PI * 2); ctx.fill(); }
 
       const now = performance.now();
       ripples = ripples.filter(r => now - r.start < 700);
