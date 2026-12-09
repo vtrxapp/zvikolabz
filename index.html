@@ -75,6 +75,20 @@ nav{ display:flex; align-items:center; justify-content:space-between; height:72p
 .nav-links{ display:flex; gap:28px; font-size:.95rem; color:var(--dim); font-weight:500; }
 .nav-links a:hover{ color:var(--text); }
 .nav-cta{ padding:10px 20px; font-size:.92rem; }
+.nav-right{ display:flex; align-items:center; gap:12px; }
+.menu-btn{ position:relative; width:42px; height:42px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:5px; background:none; border:1px solid var(--line); border-radius:10px; cursor:pointer; flex:none; transition:border-color .2s, background .2s; }
+.menu-btn:hover{ border-color:rgba(0,163,255,.5); background:var(--blue-soft); }
+.menu-btn span{ width:18px; height:2px; background:var(--text); border-radius:2px; transition:transform .25s ease, opacity .25s ease; }
+.menu-btn.open span:nth-child(1){ transform:translateY(7px) rotate(45deg); }
+.menu-btn.open span:nth-child(2){ opacity:0; }
+.menu-btn.open span:nth-child(3){ transform:translateY(-7px) rotate(-45deg); }
+.section-menu{ position:fixed; top:72px; left:0; right:0; z-index:55; background:rgba(6,26,46,.97); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); border-bottom:1px solid var(--line); max-height:0; overflow:hidden; transition:max-height .35s ease; }
+.section-menu.open{ max-height:70vh; overflow-y:auto; }
+.section-menu .wrap{ padding:24px; }
+.section-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:10px; }
+.section-grid a{ padding:14px 16px; border-radius:12px; background:var(--card); border:1px solid var(--line); font-weight:600; font-size:.92rem; transition:border-color .2s, background .2s, color .2s; }
+.section-grid a:hover{ border-color:var(--blue); background:var(--blue-soft); color:#8FD3FF; }
+@media (prefers-reduced-motion:reduce){ .menu-btn span, .section-menu{ transition:none; } }
 
 /* hero */
 .hero{ padding:88px 0 72px; overflow:hidden; }
@@ -299,6 +313,8 @@ a.chat-wa-btn{ display:inline-flex; align-items:center; gap:8px; margin-top:4px;
   .nav-links{ display:none; }
   .cards3{ grid-template-columns:1fr; }
   .work{ grid-template-columns:1fr; gap:32px; }
+  .section-grid{ grid-template-columns:repeat(2,1fr); }
+  .section-menu{ top:64px; }
 }
 @media (max-width:620px){
   .wrap{ padding:0 18px; }
@@ -315,6 +331,7 @@ a.chat-wa-btn{ display:inline-flex; align-items:center; gap:8px; margin-top:4px;
   .free-note{ padding:20px; }
   .quote-note{ padding:20px; }
 }
+@media (max-width:480px){ .section-grid{ grid-template-columns:1fr; } }
 @media (max-width:380px){ .who{ grid-template-columns:1fr; } }
 </style>
 </head>
@@ -334,8 +351,29 @@ a.chat-wa-btn{ display:inline-flex; align-items:center; gap:8px; margin-top:4px;
       <a href="#process">How it works</a>
       <a href="#faq">FAQ</a>
     </div>
-    <button class="btn btn-primary nav-cta" type="button" data-open-chat>Let's Talk</button>
+    <div class="nav-right">
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="sectionMenu" aria-label="Open section menu"><span></span><span></span><span></span></button>
+      <button class="btn btn-primary nav-cta" type="button" data-open-chat>Let's Talk</button>
+    </div>
   </nav>
+  <div class="section-menu" id="sectionMenu">
+    <div class="wrap">
+      <div class="section-grid">
+        <a href="#top" data-jump>Home</a>
+        <a href="#problems" data-jump>Problems we solve</a>
+        <a href="#who" data-jump>Who we help</a>
+        <a href="#how-we-help" data-jump>How we help</a>
+        <a href="#services" data-jump>Services</a>
+        <a href="#prototype" data-jump>Free prototype</a>
+        <a href="#packages" data-jump>Pricing</a>
+        <a href="#process" data-jump>How we work</a>
+        <a href="#why" data-jump>Why ZvikoLabz</a>
+        <a href="#careers" data-jump>Careers</a>
+        <a href="#faq" data-jump>FAQ</a>
+        <a href="#contact" data-jump>Contact</a>
+      </div>
+    </div>
+  </div>
 </header>
 
 <main id="top">
@@ -526,8 +564,8 @@ a.chat-wa-btn{ display:inline-flex; align-items:center; gap:8px; margin-top:4px;
     </div>
     <div class="cards3">
       <div class="card reveal"><div class="num">1</div><h3>Message us</h3><p>Tell us about your business on WhatsApp or right here in our chat. No forms, no long calls.</p></div>
-      <div class="card reveal"><div class="num">2</div><h3>Get your free prototype</h3><p>We design a prototype of your website and send it to you, so you can see exactly what you'll get.</p></div>
-      <div class="card reveal"><div class="num">3</div><h3>Love it? We build and launch it</h3><p>Happy with it? We finish the website and launch it. Not for you? You owe us nothing.</p></div>
+      <div class="card reveal"><div class="num">2</div><h3>Get your free prototype</h3><p>We design a prototype of your website and share it with you for your input.</p></div>
+      <div class="card reveal"><div class="num">3</div><h3>Love it? We build and launch it</h3><p>Happy with it, we finalize the development, integrating your input.</p></div>
     </div>
     <div class="free-note reveal">
       <p>The prototype is completely free. No deposit, no obligation.</p>
@@ -989,6 +1027,13 @@ a.chat-wa-btn{ display:inline-flex; align-items:center; gap:8px; margin-top:4px;
       setTimeout(() => { bot("Can I get your name, so we know who we're talking to?"); }, reduce ? 70 : 700);
     }
 
+    function isValidContact(val){
+      const email = /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(val);
+      const digits = val.replace(/\D/g, '');
+      const phone = /^[+\d][\d\s().-]{5,}$/.test(val) && digits.length >= 7 && digits.length <= 15;
+      return email || phone;
+    }
+
     function finish(){
       const msg = "Hi ZvikoLabz! I'm " + state.name + ". My business: " + state.business + ". What I need help with: " + (state.problem ? state.problem.label : 'Not sure yet') + ". You can reach me on: " + state.contact + ".";
       const link = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(msg);
@@ -1023,6 +1068,10 @@ a.chat-wa-btn{ display:inline-flex; align-items:center; gap:8px; margin-top:4px;
         return;
       }
       if (state.step === 'contact'){
+        if (!isValidContact(val)){
+          bot("That doesn't look like a complete phone number or email &mdash; could you double-check and send it again? For example 0771234567 or name@email.com.");
+          return;
+        }
         state.contact = val;
         finish();
         return;
@@ -1066,6 +1115,28 @@ a.chat-wa-btn{ display:inline-flex; align-items:center; gap:8px; margin-top:4px;
       });
     });
   });
+
+  /* section jump menu */
+  (() => {
+    const menuBtn = document.getElementById('menuBtn');
+    const sectionMenu = document.getElementById('sectionMenu');
+    if (!menuBtn || !sectionMenu) return;
+    const closeMenu = () => {
+      sectionMenu.classList.remove('open');
+      menuBtn.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+    };
+    menuBtn.addEventListener('click', () => {
+      const isOpen = sectionMenu.classList.toggle('open');
+      menuBtn.classList.toggle('open', isOpen);
+      menuBtn.setAttribute('aria-expanded', String(isOpen));
+    });
+    sectionMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && sectionMenu.classList.contains('open')) closeMenu(); });
+    document.addEventListener('click', (e) => {
+      if (sectionMenu.classList.contains('open') && !sectionMenu.contains(e.target) && !menuBtn.contains(e.target)) closeMenu();
+    });
+  })();
 </script>
 </body>
 </html>
