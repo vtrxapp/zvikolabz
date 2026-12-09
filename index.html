@@ -49,7 +49,8 @@
 *{ box-sizing:border-box; margin:0; padding:0; }
 html{ scroll-behavior:smooth; }
 body{ background:var(--bg); color:var(--text); font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif; line-height:1.6; -webkit-font-smoothing:antialiased; overflow-x:hidden; }
-#bgCanvas{ position:fixed; inset:0; z-index:-1; display:block; pointer-events:none; }
+#bgCanvas{ position:fixed; inset:0; z-index:0; display:block; pointer-events:none; }
+#siteWrap{ position:relative; z-index:1; }
 a{ color:inherit; text-decoration:none; }
 img{ max-width:100%; height:auto; display:block; }
 .wrap{ width:100%; max-width:1160px; margin:0 auto; padding:0 24px; }
@@ -354,6 +355,7 @@ a.chat-wa-btn{ display:inline-flex; align-items:center; gap:8px; margin-top:4px;
 
 <canvas id="bgCanvas" aria-hidden="true"></canvas>
 
+<div id="siteWrap">
 <header>
   <nav class="wrap" aria-label="Main">
     <a class="logo" href="#top" aria-label="ZvikoLabz home">
@@ -361,10 +363,8 @@ a.chat-wa-btn{ display:inline-flex; align-items:center; gap:8px; margin-top:4px;
       ZvikoLabz
     </a>
     <div class="nav-links">
-      <a href="#how-we-help">How we help</a>
       <a href="#services">Services</a>
       <a href="#packages">Pricing</a>
-      <a href="#process">How it works</a>
       <a href="#faq">FAQ</a>
     </div>
     <div class="nav-right">
@@ -377,12 +377,9 @@ a.chat-wa-btn{ display:inline-flex; align-items:center; gap:8px; margin-top:4px;
       <div class="section-grid">
         <a href="#top" data-jump>Home</a>
         <a href="#problems" data-jump>Problems we solve</a>
-        <a href="#who" data-jump>Who we help</a>
-        <a href="#how-we-help" data-jump>How we help</a>
         <a href="#services" data-jump>Services</a>
         <a href="#prototype" data-jump>Free prototype</a>
         <a href="#packages" data-jump>Pricing</a>
-        <a href="#process" data-jump>How we work</a>
         <a href="#why" data-jump>Why ZvikoLabz</a>
         <a href="#careers" data-jump>Careers</a>
         <a href="#faq" data-jump>FAQ</a>
@@ -402,7 +399,7 @@ a.chat-wa-btn{ display:inline-flex; align-items:center; gap:8px; margin-top:4px;
       <p class="lead">We help businesses attract more customers, save time and make running the business easier, using simple, practical technology. No confusing tech talk. Just real results.</p>
       <div class="hero-cta">
         <button class="btn btn-primary" type="button" data-open-chat>Let's Talk</button>
-        <a class="btn btn-ghost" href="#how-we-help">Explore What We Do</a>
+        <a class="btn btn-ghost" href="#services">Explore What We Do</a>
       </div>
       <div class="hero-meta">
         <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>No pressure</span>
@@ -475,50 +472,6 @@ a.chat-wa-btn{ display:inline-flex; align-items:center; gap:8px; margin-top:4px;
     <div class="free-note reveal">
       <p>We help solve these problems with simple, practical technology that fits how you already work.</p>
       <button class="btn btn-primary" type="button" data-open-chat>Tell us what's slowing you down</button>
-    </div>
-  </div>
-</section>
-
-<section class="alt" id="who">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="eyebrow">Who we help</span>
-      <h2>Built for how business actually works.</h2>
-      <p>If customers ask you questions all day on WhatsApp, technology can answer most of them for you.</p>
-    </div>
-    <div class="who">
-      <div class="card reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h16l-1.2 11H5.2z"/><path d="M8 8a4 4 0 0 1 8 0"/></svg><h4>Shops and sellers</h4><p>Prices, photos and an order button on one link.</p></div>
-      <div class="card reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.1 15.9M14.5 14.5L20 20M8.1 8.1L12 12"/></svg><h4>Salons and barbers</h4><p>Show your work, your prices and take bookings.</p></div>
-      <div class="card reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg><h4>Guesthouses and lodges</h4><p>Rooms, location and a WhatsApp booking button.</p></div>
-      <div class="card reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v5M10 5.5h4"/><path d="M6 21V12l6-4 6 4v9z"/><path d="M10 21v-4h4v4"/></svg><h4>Churches and schools</h4><p>Events, announcements and information in one place.</p></div>
-      <div class="card reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><h4>Events and venues</h4><p>Show your space and let people ask for dates.</p></div>
-    </div>
-  </div>
-</section>
-
-<section id="how-we-help">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="eyebrow">How we help</span>
-      <h2>Three ways we help your business grow.</h2>
-      <p>Everything we build fits under one of these three goals.</p>
-    </div>
-    <div class="cards3">
-      <div class="card reveal">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".8" fill="currentColor" stroke="none"/></svg>
-        <h3>Get more customers</h3>
-        <p>We help people find your business, understand what you offer, and reach out to you easily, with a clear, professional website and online presence.</p>
-      </div>
-      <div class="card reveal">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 3.5"/></svg>
-        <h3>Save time with smart tools</h3>
-        <p>We help you answer common customer questions automatically and follow up with people, even while you're busy running your business.</p>
-      </div>
-      <div class="card reveal">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
-        <h3>Make running your business easier</h3>
-        <p>We help you organise your information, keep track of customers, and cut out unnecessary paperwork with simple digital tools.</p>
-      </div>
     </div>
   </div>
 </section>
@@ -709,23 +662,6 @@ a.chat-wa-btn{ display:inline-flex; align-items:center; gap:8px; margin-top:4px;
   </div>
 </section>
 
-<section id="process">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="eyebrow">How we work</span>
-      <h2>How a project actually runs.</h2>
-      <p>Five simple steps, start to finish. You always know which one you're on.</p>
-    </div>
-    <div class="steps">
-      <div class="step reveal"><span>01</span><h4>We listen</h4><p>We start by understanding your business and what your customers need.</p></div>
-      <div class="step reveal"><span>02</span><h4>We suggest a solution</h4><p>We recommend what will actually help, nothing you don't need.</p></div>
-      <div class="step reveal"><span>03</span><h4>We build it</h4><p>We create it and get everything working, step by step.</p></div>
-      <div class="step reveal"><span>04</span><h4>We help you start</h4><p>We walk you through how everything works, in plain language.</p></div>
-      <div class="step reveal"><span>05</span><h4>We stay around</h4><p>We check in after launch. After that, we're one WhatsApp message away.</p></div>
-    </div>
-  </div>
-</section>
-
 <section class="alt" id="why">
   <div class="wrap">
     <div class="sec-head reveal">
@@ -904,6 +840,7 @@ a.chat-wa-btn{ display:inline-flex; align-items:center; gap:8px; margin-top:4px;
     <button type="submit" aria-label="Send message"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg></button>
   </form>
 </div>
+</div>
 
 <script>
   /* scroll reveal */
@@ -995,16 +932,19 @@ a.chat-wa-btn{ display:inline-flex; align-items:center; gap:8px; margin-top:4px;
         for (let j = i + 1; j < pts.length; j++){
           const dx = pts[i].x - pts[j].x, dy = pts[i].y - pts[j].y;
           const d = Math.sqrt(dx * dx + dy * dy);
-          if (d < 165){
-            ctx.strokeStyle = 'rgba(0,163,255,' + (0.4 * (1 - d / 165)) + ')';
-            ctx.lineWidth = 1;
+          if (d < 180){
+            ctx.strokeStyle = 'rgba(0,163,255,' + (0.5 * (1 - d / 180)) + ')';
+            ctx.lineWidth = 1.2;
             ctx.beginPath(); ctx.moveTo(pts[i].x, pts[i].y); ctx.lineTo(pts[j].x, pts[j].y); ctx.stroke();
           }
         }
       }
 
-      ctx.fillStyle = 'rgba(0,163,255,0.9)';
-      for (const p of pts){ ctx.beginPath(); ctx.arc(p.x, p.y, 2.2, 0, Math.PI * 2); ctx.fill(); }
+      ctx.shadowColor = 'rgba(0,163,255,0.9)';
+      ctx.shadowBlur = 6;
+      ctx.fillStyle = 'rgba(130,210,255,1)';
+      for (const p of pts){ ctx.beginPath(); ctx.arc(p.x, p.y, 2.6, 0, Math.PI * 2); ctx.fill(); }
+      ctx.shadowBlur = 0;
 
       const now = performance.now();
       ripples = ripples.filter(r => now - r.start < 700);
