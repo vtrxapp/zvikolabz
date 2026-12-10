@@ -108,7 +108,10 @@ nav{ display:flex; align-items:center; justify-content:space-between; height:72p
 h1{ font-size:clamp(2.5rem,6vw,4.2rem); font-weight:800; }
 h1 em{ font-style:normal; color:var(--blue); }
 .type-output{ display:none; }
-.type-output em{ font-style:normal; color:var(--blue); }
+.type-output em{ font-style:normal; color:var(--blue); display:inline-block; }
+.type-output em.swap{ animation:wordSwap .6s ease; }
+@keyframes wordSwap{ 0%{ opacity:1; transform:translateY(0); } 45%{ opacity:0; transform:translateY(-14px); } 55%{ opacity:0; transform:translateY(14px); } 100%{ opacity:1; transform:translateY(0); } }
+@media (prefers-reduced-motion:reduce){ .type-output em.swap{ animation:none; } }
 .type-caret{ display:none; }
 .js #heroTitle .type-source{ position:absolute; width:1px; height:1px; overflow:hidden; white-space:nowrap; clip:rect(0,0,0,0); }
 .js #heroTitle .type-output{ display:inline; }
@@ -121,9 +124,6 @@ h1 em{ font-style:normal; color:var(--blue); }
 }
 .lead{ margin-top:24px; font-size:1.15rem; color:var(--dim); max-width:540px; }
 .hero-cta{ display:flex; flex-wrap:wrap; gap:14px; margin-top:34px; }
-.hero-meta{ margin-top:30px; display:flex; flex-wrap:wrap; gap:10px 26px; color:var(--dim); font-size:.92rem; }
-.hero-meta span{ display:inline-flex; align-items:center; gap:8px; }
-.hero-meta svg{ width:18px; height:18px; color:var(--blue); flex:none; }
 
 /* hero mockup */
 .mock{ position:relative; }
@@ -247,12 +247,6 @@ footer{ border-top:1px solid var(--line); padding:44px 0; color:var(--dim); font
 .job li{ position:relative; padding-left:26px; font-size:.95rem; color:#CFE0F0; }
 .job li::before{ content:""; position:absolute; left:0; top:.45em; width:14px; height:14px; border-radius:50%; background:var(--blue-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M4 7.2l2 2 4-4.4' fill='none' stroke='%2300A3FF' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/cover; }
 .job-side{ display:grid; gap:18px; }
-.earn-box{ border:1px solid rgba(0,163,255,.45); background:linear-gradient(180deg,rgba(0,163,255,.14),var(--card)); border-radius:var(--radius); padding:28px; }
-.earn-box small{ display:block; color:var(--dim); font-size:.86rem; font-weight:600; }
-.earn-box b{ display:block; font-size:2.6rem; letter-spacing:-.04em; color:var(--blue); line-height:1.1; margin:2px 0 14px; }
-.earn-box b:last-of-type{ margin-bottom:0; }
-.job-note{ padding:18px 22px; border-radius:16px; border:2px solid var(--blue); background:var(--blue-soft); font-weight:700; text-align:center; }
-.job-note span{ color:var(--blue); }
 .apply-box{ background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:26px; text-align:center; }
 .apply-box p{ color:var(--dim); margin-bottom:6px; font-size:.95rem; }
 .apply-box strong{ display:block; font-size:1.15rem; line-height:1.4; overflow-wrap:anywhere; letter-spacing:-.02em; margin-bottom:16px; }
@@ -404,11 +398,6 @@ a.chat-wa-btn{ display:inline-flex; align-items:center; gap:8px; margin-top:4px;
       <div class="hero-cta">
         <button class="btn btn-primary" type="button" data-open-chat>Let's Talk</button>
         <a class="btn btn-ghost" href="#services">Explore What We Do</a>
-      </div>
-      <div class="hero-meta">
-        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>No pressure</span>
-        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>Clear, fixed pricing</span>
-        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>We reply on WhatsApp</span>
       </div>
     </div>
 
@@ -742,11 +731,6 @@ a.chat-wa-btn{ display:inline-flex; align-items:center; gap:8px; margin-top:4px;
         </ul>
       </div>
       <div class="job-side">
-        <div class="earn-box reveal">
-          <small>Starter website, $200</small><b>$30 for you</b>
-          <small>Professional website, $350</small><b>$52.50 for you</b>
-        </div>
-        <div class="job-note reveal"><span>COMMISSION ONLY.</span> You earn 15% on every website sale you bring in. No salary. No joining fee. Commission is paid once the client has paid us.</div>
         <div class="apply-box reveal">
           <p>How to apply</p>
           <strong>Send your CV by WhatsApp on +1 204 890 7109 or by email to zvikolabz@outlook.com</strong>
@@ -987,7 +971,7 @@ a.chat-wa-btn{ display:inline-flex; align-items:center; gap:8px; margin-top:4px;
 
     let segIdx = 0, charIdx = 0, currentEl = null;
     function step(){
-      if (segIdx >= segs.length){ title.classList.add('type-done'); return; }
+      if (segIdx >= segs.length){ title.classList.add('type-done'); startRotation(); return; }
       const seg = segs[segIdx];
       if (charIdx === 0){
         currentEl = seg.tag === 'em' ? document.createElement('em') : document.createTextNode('');
@@ -999,6 +983,20 @@ a.chat-wa-btn{ display:inline-flex; align-items:center; gap:8px; margin-top:4px;
       setTimeout(step, 32 + Math.random() * 42);
     }
     setTimeout(step, 400);
+
+    const ROTATE_WORDS = ['smarter technology', 'simple websites', 'smart chatbots', 'handy automation', 'custom tools'];
+    function startRotation(){
+      const em = output.querySelector('em');
+      if (!em) return;
+      let wordIdx = 0;
+      setInterval(() => {
+        em.classList.remove('swap'); void em.offsetWidth; em.classList.add('swap');
+        setTimeout(() => {
+          wordIdx = (wordIdx + 1) % ROTATE_WORDS.length;
+          em.textContent = ROTATE_WORDS[wordIdx];
+        }, 300);
+      }, 3200);
+    }
   })();
 
   /* subtle hero mockup tilt on pointer move */
