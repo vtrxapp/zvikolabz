@@ -113,15 +113,11 @@ h1 em{ font-style:normal; color:var(--blue); }
 .type-output em.swap{ animation:wordSwap .6s ease; }
 @keyframes wordSwap{ 0%{ opacity:1; transform:translateY(0); } 45%{ opacity:0; transform:translateY(-14px); } 55%{ opacity:0; transform:translateY(14px); } 100%{ opacity:1; transform:translateY(0); } }
 @media (prefers-reduced-motion:reduce){ .type-output em.swap{ animation:none; } }
-.type-caret{ display:none; }
 .js #heroTitle .type-source{ position:absolute; width:1px; height:1px; overflow:hidden; white-space:nowrap; clip:rect(0,0,0,0); }
 .js #heroTitle .type-output{ display:inline; }
-.js #heroTitle .type-caret{ display:inline-block; width:3px; height:.82em; margin-left:2px; background:var(--blue); vertical-align:-.08em; animation:caretBlink .9s step-end infinite; }
-.js #heroTitle.type-done .type-caret{ opacity:0; transition:opacity .6s ease .4s; }
-@keyframes caretBlink{ 0%,100%{ opacity:1; } 50%{ opacity:0; } }
 @media (prefers-reduced-motion:reduce){
   .js #heroTitle .type-source{ position:static; width:auto; height:auto; overflow:visible; white-space:normal; clip:auto; }
-  .js #heroTitle .type-output, .js #heroTitle .type-caret{ display:none; }
+  .js #heroTitle .type-output{ display:none; }
 }
 .lead{ margin-top:24px; font-size:1.15rem; color:var(--dim); max-width:540px; }
 .hero-cta{ display:flex; flex-wrap:wrap; gap:14px; margin-top:34px; }
@@ -323,7 +319,7 @@ a.chat-wa-btn{ display:inline-flex; align-items:center; gap:8px; margin-top:4px;
   section{ padding:72px 0; }
   .hero{ padding:56px 0 60px; }
   .hero-grid{ grid-template-columns:1fr; gap:48px; }
-  .mock{ max-width:460px; margin:0 auto; padding-bottom:30px; width:100%; }
+  .mock{ display:none; }
   .nav-links{ display:none; }
   .cards3{ grid-template-columns:1fr; }
   .work{ grid-template-columns:1fr; gap:32px; }
@@ -394,7 +390,7 @@ a.chat-wa-btn{ display:inline-flex; align-items:center; gap:8px; margin-top:4px;
   <div class="wrap hero-grid">
     <div>
       <div class="pill"><i></i> Free website prototype</div>
-      <h1 id="heroTitle"><span class="type-source" id="heroTypeSource">Helping your business grow with <em>smarter technology.</em></span><span class="type-output" id="heroTypeOutput" aria-hidden="true"></span><span class="type-caret" aria-hidden="true"></span></h1>
+      <h1 id="heroTitle"><span class="type-source" id="heroTypeSource">Helping your business grow with <em>smarter technology.</em></span><span class="type-output" id="heroTypeOutput" aria-hidden="true"></span></h1>
       <p class="lead">We help businesses attract more customers, save time and make running the business easier, using simple, practical technology. No confusing tech talk. Just real results.</p>
       <div class="hero-cta">
         <button class="btn btn-primary" type="button" data-open-chat>Let's Talk</button>
