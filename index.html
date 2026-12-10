@@ -115,9 +115,11 @@ h1 em{ font-style:normal; color:var(--blue); }
 @media (prefers-reduced-motion:reduce){ .type-output em.swap{ animation:none; } }
 .js #heroTitle .type-source{ position:absolute; width:1px; height:1px; overflow:hidden; white-space:nowrap; clip:rect(0,0,0,0); }
 .js #heroTitle .type-output{ display:inline; }
+.js #heroLead .type-source{ position:absolute; width:1px; height:1px; overflow:hidden; white-space:nowrap; clip:rect(0,0,0,0); }
+.js #heroLead .type-output{ display:inline; }
 @media (prefers-reduced-motion:reduce){
-  .js #heroTitle .type-source{ position:static; width:auto; height:auto; overflow:visible; white-space:normal; clip:auto; }
-  .js #heroTitle .type-output{ display:none; }
+  .js #heroTitle .type-source, .js #heroLead .type-source{ position:static; width:auto; height:auto; overflow:visible; white-space:normal; clip:auto; }
+  .js #heroTitle .type-output, .js #heroLead .type-output{ display:none; }
 }
 .lead{ margin-top:24px; font-size:1.15rem; color:var(--dim); max-width:540px; }
 .hero-cta{ display:flex; flex-wrap:wrap; gap:14px; margin-top:34px; }
@@ -386,7 +388,7 @@ a.chat-wa-btn{ display:inline-flex; align-items:center; gap:8px; margin-top:4px;
     <div>
       <div class="pill"><i></i> Free website prototype</div>
       <h1 id="heroTitle"><span class="type-source" id="heroTypeSource">Helping your business grow with <em>smarter technology.</em></span><span class="type-output" id="heroTypeOutput" aria-hidden="true"></span></h1>
-      <p class="lead">We help businesses attract more customers, save time and make running the business easier, using simple, practical technology. No confusing tech talk. Just real results.</p>
+      <p class="lead" id="heroLead"><span class="type-source" id="leadTypeSource">We help businesses attract more customers, save time and make running the business easier, using simple, practical technology.</span><span class="type-output" id="leadTypeOutput" aria-hidden="true"></span></p>
       <div class="hero-cta">
         <button class="btn btn-primary" type="button" data-open-chat>Let's Talk</button>
         <a class="btn btn-ghost" href="#services">Explore What We Do</a>
@@ -932,7 +934,7 @@ a.chat-wa-btn{ display:inline-flex; align-items:center; gap:8px; margin-top:4px;
     requestAnimationFrame(step);
   })();
 
-  /* hero heading typing animation */
+  /* hero heading word rotation */
   (function(){
     const source = document.getElementById('heroTypeSource');
     const output = document.getElementById('heroTypeOutput');
@@ -940,26 +942,16 @@ a.chat-wa-btn{ display:inline-flex; align-items:center; gap:8px; margin-top:4px;
     if (!source || !output || !title) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-    const segs = [];
     source.childNodes.forEach(node => {
-      if (node.nodeType === 3 && node.textContent) segs.push({ text: node.textContent, tag: null });
-      else if (node.nodeType === 1) segs.push({ text: node.textContent, tag: node.tagName.toLowerCase() });
-    });
-
-    let segIdx = 0, charIdx = 0, currentEl = null;
-    function step(){
-      if (segIdx >= segs.length){ title.classList.add('type-done'); startRotation(); return; }
-      const seg = segs[segIdx];
-      if (charIdx === 0){
-        currentEl = seg.tag === 'em' ? document.createElement('em') : document.createTextNode('');
-        output.appendChild(currentEl);
+      if (node.nodeType === 3 && node.textContent) output.appendChild(document.createTextNode(node.textContent));
+      else if (node.nodeType === 1){
+        const el = document.createElement(node.tagName.toLowerCase());
+        el.textContent = node.textContent;
+        output.appendChild(el);
       }
-      charIdx++;
-      currentEl.textContent = seg.text.slice(0, charIdx);
-      if (charIdx >= seg.text.length){ segIdx++; charIdx = 0; }
-      setTimeout(step, 32 + Math.random() * 42);
-    }
-    setTimeout(step, 400);
+    });
+    title.classList.add('type-done');
+    startRotation();
 
     const ROTATE_WORDS = ['smarter technology', 'simple websites', 'smart chatbots', 'handy automation', 'custom tools'];
     function startRotation(){
@@ -974,6 +966,23 @@ a.chat-wa-btn{ display:inline-flex; align-items:center; gap:8px; margin-top:4px;
         }, 300);
       }, 3200);
     }
+  })();
+
+  /* hero lead paragraph typing animation */
+  (function(){
+    const source = document.getElementById('leadTypeSource');
+    const output = document.getElementById('leadTypeOutput');
+    if (!source || !output) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const text = source.textContent;
+    let charIdx = 0;
+    function step(){
+      charIdx++;
+      output.textContent = text.slice(0, charIdx);
+      if (charIdx < text.length) setTimeout(step, 10 + Math.random() * 18);
+    }
+    setTimeout(step, 400);
   })();
 
   /* subtle hero mockup tilt on pointer move */
