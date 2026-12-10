@@ -235,7 +235,7 @@ footer{ border-top:1px solid var(--line); padding:44px 0; color:var(--dim); font
 @media (prefers-reduced-motion:reduce){ html{ scroll-behavior:auto; } .js .reveal{ opacity:1; transform:none; transition:none; } .pill, .pill i{ animation:none; } .btn, .card{ transition:none; } }
 
 /* careers */
-.job{ display:grid; grid-template-columns:1.25fr 1fr; gap:24px; align-items:start; }
+.job{ display:grid; }
 .job-main{ background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:34px; }
 .job-main h3{ font-size:clamp(1.5rem,3vw,2rem); margin:6px 0 14px; letter-spacing:-.03em; }
 .job-main h4{ font-size:1rem; margin:26px 0 12px; letter-spacing:-.01em; }
@@ -243,13 +243,8 @@ footer{ border-top:1px solid var(--line); padding:44px 0; color:var(--dim); font
 .job ul{ list-style:none; display:grid; gap:10px; }
 .job li{ position:relative; padding-left:26px; font-size:.95rem; color:#CFE0F0; }
 .job li::before{ content:""; position:absolute; left:0; top:.45em; width:14px; height:14px; border-radius:50%; background:var(--blue-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M4 7.2l2 2 4-4.4' fill='none' stroke='%2300A3FF' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/cover; }
-.job-side{ display:grid; gap:18px; }
-.apply-box{ background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:26px; text-align:center; }
-.apply-box p{ color:var(--dim); margin-bottom:6px; font-size:.95rem; }
-.apply-box strong{ display:block; font-size:1.15rem; line-height:1.4; overflow-wrap:anywhere; letter-spacing:-.02em; margin-bottom:16px; }
-.apply-box .btn{ width:100%; }
-@media (max-width:860px){ .job{ grid-template-columns:1fr; } }
-@media (max-width:620px){ .job-main{ padding:24px 20px; } }
+.apply-box{ display:flex; flex-wrap:wrap; gap:14px; margin-top:28px; }
+@media (max-width:620px){ .job-main{ padding:24px 20px; } .apply-box{ flex-direction:column; } .apply-box .btn{ width:100%; text-align:center; } }
 
 /* chat widget */
 .chat-launcher{ position:fixed; right:20px; bottom:20px; z-index:60; width:64px; height:64px; cursor:pointer; filter:drop-shadow(0 14px 24px rgba(0,0,0,.45)); border:0; background:none; padding:0; }
@@ -697,7 +692,7 @@ a.chat-wa-btn{ display:inline-flex; align-items:center; gap:8px; margin-top:4px;
     <div class="job">
       <div class="job-main reveal">
         <span class="eyebrow" style="margin-bottom:6px">Now hiring</span>
-        <h3>Commission-Based Sales Agent (Websites)</h3>
+        <h3>Commission-Based Sales Agent</h3>
         <p>Location: Zimbabwe (Harare preferred). Work from your phone, on your own hours. This is an independent, commission-only role.</p>
         <h4>About the role</h4>
         <p>ZvikoLabz designs and launches websites for Zimbabwean businesses. You find the client. We design, build and launch the website. Every client starts with a free prototype, so it's easy to start a conversation.</p>
@@ -726,13 +721,9 @@ a.chat-wa-btn{ display:inline-flex; align-items:center; gap:8px; margin-top:4px;
           <li>Comfortable using Facebook, Instagram or LinkedIn to find clients</li>
           <li>Based in Harare</li>
         </ul>
-      </div>
-      <div class="job-side">
-        <div class="apply-box reveal">
-          <p>How to apply</p>
-          <strong>Send your CV by WhatsApp on +1 204 890 7109 or by email to zvikolabz@outlook.com</strong>
+        <div class="apply-box">
           <a class="btn btn-primary" href="https://wa.me/12048907109?text=Hi%20ZvikoLabz%21%20I%20am%20applying%20for%20the%20sales%20agent%20role.%20My%20CV%20is%20attached." target="_blank" rel="noopener">Apply on WhatsApp</a>
-          <a class="btn btn-ghost" style="margin-top:10px" href="mailto:zvikolabz@outlook.com?subject=Sales%20Agent%20Application&body=Hi%20ZvikoLabz%2C%20I%20am%20applying%20for%20the%20sales%20agent%20role.%20My%20CV%20is%20attached.">Apply by email</a>
+          <a class="btn btn-ghost" href="mailto:zvikolabz@outlook.com?subject=Sales%20Agent%20Application&body=Hi%20ZvikoLabz%2C%20I%20am%20applying%20for%20the%20sales%20agent%20role.%20My%20CV%20is%20attached.">Apply by email</a>
         </div>
       </div>
     </div>
