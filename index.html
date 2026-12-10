@@ -115,11 +115,9 @@ h1 em{ font-style:normal; color:var(--blue); }
 @media (prefers-reduced-motion:reduce){ .type-output em.swap{ animation:none; } }
 .js #heroTitle .type-source{ position:absolute; width:1px; height:1px; overflow:hidden; white-space:nowrap; clip:rect(0,0,0,0); }
 .js #heroTitle .type-output{ display:inline; }
-.js #heroLead .type-source{ position:absolute; width:1px; height:1px; overflow:hidden; white-space:nowrap; clip:rect(0,0,0,0); }
-.js #heroLead .type-output{ display:inline; }
 @media (prefers-reduced-motion:reduce){
-  .js #heroTitle .type-source, .js #heroLead .type-source{ position:static; width:auto; height:auto; overflow:visible; white-space:normal; clip:auto; }
-  .js #heroTitle .type-output, .js #heroLead .type-output{ display:none; }
+  .js #heroTitle .type-source{ position:static; width:auto; height:auto; overflow:visible; white-space:normal; clip:auto; }
+  .js #heroTitle .type-output{ display:none; }
 }
 .lead{ margin-top:24px; font-size:1.15rem; color:var(--dim); max-width:540px; }
 .hero-cta{ display:flex; flex-wrap:wrap; gap:14px; margin-top:34px; }
@@ -254,7 +252,7 @@ footer{ border-top:1px solid var(--line); padding:44px 0; color:var(--dim); font
 .chat-launcher-badge{ position:absolute; top:-4px; right:-4px; background:#F2536B; color:#fff; font-size:.7rem; font-weight:700; width:20px; height:20px; border-radius:50%; display:flex; align-items:center; justify-content:center; border:2px solid var(--bg); }
 .chat-tip{ position:absolute; right:74px; bottom:14px; background:#fff; color:#06223B; font-size:.82rem; font-weight:600; padding:8px 14px; border-radius:12px 12px 12px 2px; box-shadow:0 10px 24px -8px rgba(0,0,0,.5); white-space:nowrap; opacity:0; transform:translateY(6px); transition:opacity .3s, transform .3s; pointer-events:none; }
 .chat-tip.show{ opacity:1; transform:none; }
-.chat-panel{ position:fixed; right:20px; bottom:96px; z-index:61; width:368px; max-width:calc(100vw - 32px); height:min(560px,70vh); height:min(560px,70svh); background:var(--card); border:1px solid var(--line); border-radius:20px; box-shadow:0 30px 70px -20px rgba(0,0,0,.6); display:flex; flex-direction:column; overflow:hidden; opacity:0; transform:translateY(16px) scale(.98); pointer-events:none; transition:opacity .25s ease, transform .25s ease; }
+.chat-panel{ position:fixed; right:20px; bottom:96px; z-index:61; width:368px; max-width:calc(100vw - 32px); height:min(560px,70vh); height:min(560px,70svh); height:min(560px, calc(var(--app-vh, 1vh) * 70)); background:var(--card); border:1px solid var(--line); border-radius:20px; box-shadow:0 30px 70px -20px rgba(0,0,0,.6); display:flex; flex-direction:column; overflow:hidden; opacity:0; transform:translateY(16px) scale(.98); pointer-events:none; transition:opacity .25s ease, transform .25s ease; }
 .chat-panel.open{ opacity:1; transform:none; pointer-events:auto; }
 .chat-head{ display:flex; align-items:center; gap:12px; padding:16px 18px; border-bottom:1px solid var(--line); background:rgba(255,255,255,.03); flex:none; }
 .chat-avatar{ width:38px; height:38px; border-radius:50%; background:var(--blue-soft); display:flex; align-items:center; justify-content:center; flex:none; }
@@ -287,7 +285,7 @@ footer{ border-top:1px solid var(--line); padding:44px 0; color:var(--dim); font
 a.chat-wa-btn{ display:inline-flex; align-items:center; gap:8px; margin-top:4px; padding:9px 16px; border-radius:999px; background:#22C55E; color:#04210F; font-weight:700; font-size:.82rem; }
 .chat-wa-wrap{ align-self:flex-start; }
 @media (max-width:620px){
-  .chat-panel{ right:12px; left:12px; width:auto; bottom:88px; height:min(72vh,560px); height:min(72svh,560px); }
+  .chat-panel{ right:12px; left:12px; width:auto; bottom:88px; height:min(72vh,560px); height:min(72svh,560px); height:min(560px, calc(var(--app-vh, 1vh) * 72)); }
   .chat-launcher{ right:14px; bottom:14px; width:58px; height:58px; }
   .chat-tip{ display:none; }
 }
@@ -388,7 +386,7 @@ a.chat-wa-btn{ display:inline-flex; align-items:center; gap:8px; margin-top:4px;
     <div>
       <div class="pill"><i></i> Free website prototype</div>
       <h1 id="heroTitle"><span class="type-source" id="heroTypeSource">Helping your business grow with <em>smarter technology.</em></span><span class="type-output" id="heroTypeOutput" aria-hidden="true"></span></h1>
-      <p class="lead" id="heroLead"><span class="type-source" id="leadTypeSource">We help businesses attract more customers, save time and make running the business easier, using simple, practical technology.</span><span class="type-output" id="leadTypeOutput" aria-hidden="true"></span></p>
+      <p class="lead">We help businesses attract more customers, save time and make running the business easier, using simple, practical technology.</p>
       <div class="hero-cta">
         <button class="btn btn-primary" type="button" data-open-chat>Let's Talk</button>
         <a class="btn btn-ghost" href="#services">Explore What We Do</a>
@@ -821,6 +819,18 @@ a.chat-wa-btn{ display:inline-flex; align-items:center; gap:8px; margin-top:4px;
 </div>
 
 <script>
+  /* true visible viewport height, for mobile browsers whose UI chrome makes 100vh unreliable */
+  (function(){
+    function setAppVH(){
+      const h = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+      document.documentElement.style.setProperty('--app-vh', (h * 0.01) + 'px');
+    }
+    setAppVH();
+    window.addEventListener('resize', setAppVH);
+    window.addEventListener('orientationchange', setAppVH);
+    if (window.visualViewport) window.visualViewport.addEventListener('resize', setAppVH);
+  })();
+
   /* scroll reveal */
   (function(){
     const els = document.querySelectorAll('.reveal');
@@ -968,23 +978,6 @@ a.chat-wa-btn{ display:inline-flex; align-items:center; gap:8px; margin-top:4px;
     }
   })();
 
-  /* hero lead paragraph typing animation */
-  (function(){
-    const source = document.getElementById('leadTypeSource');
-    const output = document.getElementById('leadTypeOutput');
-    if (!source || !output) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-    const text = source.textContent;
-    let charIdx = 0;
-    function step(){
-      charIdx++;
-      output.textContent = text.slice(0, charIdx);
-      if (charIdx < text.length) setTimeout(step, 10 + Math.random() * 18);
-    }
-    setTimeout(step, 400);
-  })();
-
   /* subtle hero mockup tilt on pointer move */
   (function(){
     const grid = document.querySelector('.hero-grid'), mock = document.getElementById('heroMock');
@@ -1048,7 +1041,7 @@ a.chat-wa-btn{ display:inline-flex; align-items:center; gap:8px; margin-top:4px;
       scrollBody();
     }
 
-    function clearQuick(){ quickWrap.innerHTML = ''; }
+    function clearQuick(){ quickWrap.innerHTML = ''; scrollBody(); }
     function setQuick(options){
       clearQuick();
       options.forEach(opt => {
@@ -1057,6 +1050,7 @@ a.chat-wa-btn{ display:inline-flex; align-items:center; gap:8px; margin-top:4px;
         b.addEventListener('click', () => { addMsg(escapeHtml(opt.label), 'user'); clearQuick(); opt.action(); });
         quickWrap.appendChild(b);
       });
+      scrollBody();
     }
 
     function bot(text, opts){
@@ -1069,6 +1063,7 @@ a.chat-wa-btn{ display:inline-flex; align-items:center; gap:8px; margin-top:4px;
         t.remove();
         addMsg(text, 'bot');
         if (opts.quick) setQuick(opts.quick); else clearQuick();
+        scrollBody();
         if (opts.after) opts.after();
       }, reduce ? 60 : 650);
     }
