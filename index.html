@@ -836,7 +836,7 @@ a.chat-wa-btn{ display:inline-flex; align-items:center; gap:8px; margin-top:4px;
     const ctx = canvas.getContext('2d');
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    let w, h, pts, lastScrollY = window.scrollY, ripples = [];
+    let w, h, pts, ripples = [];
 
     function resize(){
       w = canvas.width = window.innerWidth;
@@ -866,15 +866,6 @@ a.chat-wa-btn{ display:inline-flex; align-items:center; gap:8px; margin-top:4px;
       return;
     }
 
-    let scrollGust = 0;
-
-    function onScroll(){
-      const y = window.scrollY;
-      scrollGust += Math.max(-6, Math.min(6, (y - lastScrollY) * 0.06));
-      lastScrollY = y;
-    }
-    window.addEventListener('scroll', onScroll, { passive: true });
-
     function onPress(e){
       const x = e.clientX, y = e.clientY;
       if (typeof x !== 'number' || typeof y !== 'number') return;
@@ -894,8 +885,6 @@ a.chat-wa-btn{ display:inline-flex; align-items:center; gap:8px; margin-top:4px;
     function step(){
       ctx.clearRect(0, 0, w, h);
 
-      scrollGust *= 0.9;
-
       for (const p of pts){
         p.vx += (Math.random() - 0.5) * 0.02;
         p.vy += (Math.random() - 0.5) * 0.02;
@@ -903,7 +892,7 @@ a.chat-wa-btn{ display:inline-flex; align-items:center; gap:8px; margin-top:4px;
         const speed = Math.hypot(p.vx, p.vy);
         if (speed > 0.6){ p.vx = (p.vx / speed) * 0.6; p.vy = (p.vy / speed) * 0.6; }
 
-        p.x += p.vx + scrollGust * 0.15;
+        p.x += p.vx;
         p.y += p.vy;
         if (p.x < 0) { p.x = 0; p.vx = Math.abs(p.vx) + Math.random() * 0.1; } else if (p.x > w) { p.x = w; p.vx = -Math.abs(p.vx) - Math.random() * 0.1; }
         if (p.y < 0) { p.y = 0; p.vy = Math.abs(p.vy) + Math.random() * 0.1; } else if (p.y > h) { p.y = h; p.vy = -Math.abs(p.vy) - Math.random() * 0.1; }
