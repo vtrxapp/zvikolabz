@@ -19,4 +19,3 @@ npm test         # chat, prices and agent service checks
 npm run build    # output in dist/
 ```
 
-Sharing image (`public/link-preview.jpg`) built from map data © OpenStreetMap contributors and Overture Maps.
