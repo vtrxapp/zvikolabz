@@ -13,7 +13,7 @@ ${payment}
 
 ## How to start
 - Enquiry page with call times: ${site.url}/start
-- Open ${hours.text}, UTC+2
+- Open every day, ${hours.text}, UTC+2
 - WhatsApp: ${wa('Hi ZvikoLabz!')}
 - For agents: POST ${site.url}/api/agent (MCP over HTTP, tools: get_packages, request_prototype_or_quote)
 

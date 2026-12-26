@@ -50,7 +50,7 @@ if (f) {
   const days = $('days');
   if (days) {
     const pick = (name, value, text) => { const r = el('input', { type: 'radio', name, value }); return el('label', {}, r, text); }, d = new Date(), out = [];
-    while (out.length < 5) { d.setDate(d.getDate() + 1); if (d.getDay() % 6) out.push(d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' })); }
+    while (out.length < 7) { d.setDate(d.getDate() + 1); out.push(d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' })); }
     days.append(...out.map((t) => pick('day', t, t)));
     $('times').append(...Array.from({ length: hours.close - hours.open }, (_, i) => `${String(i + hours.open).padStart(2, '0')}:00`).map((t) => pick('time', t, t)));
   }

@@ -53,5 +53,5 @@ export const pkg = (id) => packages.find((p) => p.id === id);
 
 export const payment = 'We accept EcoCash, bank transfer and cash. We invoice and are paid in USD.';
 
-// Calls are requested for weekdays inside these hours. Harare is UTC+2 all year.
+// Calls are requested for any day of the week inside these hours. Harare is UTC+2 all year.
 export const hours = { open: 8, close: 18, text: '8am to 6pm, Harare time (CAT)' };
