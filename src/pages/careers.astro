@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import { site, wa } from '../data/site.js';
+import { job } from '../data/careers.js';
+import { crumbs } from '../lib/schema.js';
+import { arrow } from '../lib/marks.js';
+const mail = `mailto:${site.email}?subject=${encodeURIComponent('Sales Agent Application')}&body=${encodeURIComponent(job.apply)}`;
+---
+<Base cls="page" title="Careers at ZvikoLabz: commission-based sales agent" desc="ZvikoLabz is recruiting commission-based sales agents across Zimbabwe. Work from your phone, on your own hours." path="/careers" schema={[crumbs('Careers', '/careers')]}>
+<main id="main" tabindex="-1"><div class="top"><span class="soft">(Careers)</span><h1>{job.title}</h1><p>{job.intro}</p><div class="acts"><a class="btn" href={wa(job.apply)} target="_blank" rel="noopener">Apply on WhatsApp<Fragment set:html={arrow} /></a><a class="btn line" href={mail}>Apply by email</a></div></div>
+{job.sections.map((s) => <section class="sec"><h2>{s.h}</h2><div>{s.p && <p>{s.p}</p>}{s.list && <ul>{s.list.map((x) => <li>{x}</li>)}</ul>}</div></section>)}</main>
+</Base>

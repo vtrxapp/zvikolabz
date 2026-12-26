@@ -1,0 +1,18 @@
+---
+// Prices, the free prototype and the guides. Their words are in src/data/pages.js.
+import Base from '../layouts/Base.astro';
+import Prices from '../components/Prices.astro';
+import Faq from '../components/Faq.astro';
+import { pages } from '../data/pages.js';
+import { offers, faq, crumbs } from '../lib/schema.js';
+import { arrow } from '../lib/marks.js';
+export const getStaticPaths = () => pages.map((p) => ({ params: { page: p.slug }, props: { p } }));
+const { p } = Astro.props, path = '/' + p.slug;
+---
+<Base cls="page" title={p.title} desc={p.desc} path={path} schema={[...offers(p.packages), faq(p.faqs), crumbs(p.nav, path)]}>
+<main id="main" tabindex="-1"><div class="top"><span class="soft">({p.nav})</span><h1>{p.h1}</h1><p>{p.intro}</p><a class="btn" href="/start">Get a free prototype<Fragment set:html={arrow} /></a></div>
+{p.full && <Prices />}
+{p.sections.map((s) => <section class="sec"><h2>{s.h}</h2><div><p>{s.p}</p>{s.list && <ul>{s.list.map((x) => <li>{x}</li>)}</ul>}</div></section>)}
+{!p.full && <Prices ids={p.packages} />}
+<Faq items={p.faqs}>Good to<br>know</Faq></main>
+</Base>

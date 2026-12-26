@@ -1,0 +1,9 @@
+---
+import Base from '../layouts/Base.astro';
+import Start from '../components/Start.astro';
+import { site } from '../data/site.js';
+import { crumbs } from '../lib/schema.js';
+---
+<Base title="Start a project with ZvikoLabz" desc="Ask ZvikoLabz for a free website prototype, a quote or a short call. Choose what you need, pick a call time and send it on WhatsApp or by email." path="/start" schema={[{ '@type': 'ContactPage', name: 'Start a project', url: site.url + '/start' }, crumbs('Start a project', '/start')]}>
+<main id="main" tabindex="-1"><Start full /></main>
+</Base>

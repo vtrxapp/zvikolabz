@@ -1,0 +1,6 @@
+---
+// WhatsApp, email and social icons. The number and address are never printed on the page.
+import { site, wa } from '../data/site.js';
+import { WA, MAIL, FB, IG } from '../lib/marks.js';
+---
+<a class="ico" href={wa('Hi ZvikoLabz! I would like to talk about a project.')} target="_blank" rel="noopener" aria-label="Message us on WhatsApp" title="WhatsApp" set:html={WA} /><a class="ico" href={'mailto:' + site.email} aria-label="Email us" title="Email" set:html={MAIL} /><a class="ico" href={site.social.facebook} target="_blank" rel="noopener" aria-label="ZvikoLabz on Facebook" title="Facebook" set:html={FB} /><a class="ico" href={site.social.instagram} target="_blank" rel="noopener" aria-label="ZvikoLabz on Instagram" title="Instagram" set:html={IG} />

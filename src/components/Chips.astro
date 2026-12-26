@@ -1,0 +1,5 @@
+---
+// options: a text, or [text, id]
+const { name, options, label } = Astro.props;
+---
+<fieldset class="fld"><legend class="lbl">{label}</legend><div class="chips">{options.map((o) => { const [text, id] = [].concat(o); return <label><input type="radio" name={name} value={text} data-id={id}>{text}</label>; })}</div></fieldset>

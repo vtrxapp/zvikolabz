@@ -1,0 +1,4 @@
+---
+const { items, id } = Astro.props;
+---
+<section class="faq" id={id}><h2><slot /></h2><div>{items.map((f, i) => <details open={i === 0}><summary>{f.q}</summary><p class="soft">{f.a}</p></details>)}</div></section>

@@ -1,0 +1,37 @@
+{
+  "name": "ZvikoLabz",
+  "description": "Read ZvikoLabz prices and prepare a website prototype, quote or call request.",
+  "url": "https://www.zvikolabz.dev/api/agent",
+  "version": "1.0.0",
+  "provider": {
+    "organization": "ZvikoLabz",
+    "url": "https://www.zvikolabz.dev"
+  },
+  "capabilities": {
+    "streaming": false
+  },
+  "defaultInputModes": [
+    "application/json"
+  ],
+  "defaultOutputModes": [
+    "application/json"
+  ],
+  "skills": [
+    {
+      "id": "get_packages",
+      "name": "Read packages and prices",
+      "description": "Every package with its price, deposit and what it includes.",
+      "tags": [
+        "pricing"
+      ]
+    },
+    {
+      "id": "request_prototype_or_quote",
+      "name": "Prepare a request",
+      "description": "Checks the details and returns a ready message the buyer sends on WhatsApp. Nothing is sent or stored by this service.",
+      "tags": [
+        "enquiry"
+      ]
+    }
+  ]
+}

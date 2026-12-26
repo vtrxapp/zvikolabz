@@ -1,0 +1,63 @@
+---
+import '../styles/base.css';
+import { site, wa } from '../data/site.js';
+import { PIECES, logo, arrow, wordmark } from '../lib/marks.js';
+import Icons from '../components/Icons.astro';
+const { title, desc, path = '/', cls = '', schema = [], home = false, noindex = false } = Astro.props;
+const url = site.url + (path === '/' ? '/' : path), share = site.url + '/link-preview.jpg';
+const h = home ? '' : '/';
+const menu = [['Home', home ? '#top' : '/'], ['Work', h + '#work'], ['Services', h + '#services'], ['Approach', h + '#approach'], ['Prices', '/prices'], ['Questions', h + '#questions'], ['Contact', '/start']];
+const business = {
+  '@type': 'ProfessionalService', '@id': site.url + '/#business', name: site.name, url: site.url + '/', logo: site.url + '/favicon-512x512.png', image: share,
+  description: 'Websites, online stores, mobile apps, chatbots and custom software, with a free website prototype before you pay.',
+  priceRange: '$60 to $1,500+', areaServed: 'Worldwide', sameAs: [site.social.facebook, site.social.instagram],
+  contactPoint: { '@type': 'ContactPoint', contactType: 'sales', url: site.url + '/start', hoursAvailable: { '@type': 'OpeningHoursSpecification', opens: '08:00:00+02:00', closes: '18:00:00+02:00' } },
+};
+const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': [business, ...schema] }).replace(/</g, '\\u003c');
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{title}</title>
+<meta name="description" content={desc}>
+{noindex ? <meta name="robots" content="noindex"> : <link rel="canonical" href={url}>}
+<meta name="theme-color" content="#061A2E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content={site.name}>
+<meta property="og:title" content={title}>
+<meta property="og:description" content={desc}>
+<meta property="og:url" content={url}>
+<meta property="og:image" content={share}>
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ZvikoLabz: We turn business problems into useful software.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/favicon-512x512.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json" is:inline set:html={ld} />
+<slot name="head" />
+</head>
+<body class={cls || undefined}>
+<a class="skip" href={home ? '#top' : '#main'}>Skip to content</a>
+{home && <div id="intro" aria-hidden="true"><i class="ha"></i><i class="hb"></i><div class="lk"><svg viewBox="22 24 76 72" stroke-width="6" stroke-linejoin="round" set:html={PIECES.replaceAll('<path ', '<path pathLength="1" ')} /><span><b>ZvikoLabz</b></span></div></div>}
+<header id="hd" class={home ? 'film' : undefined}><a class="brand" href={home ? '#top' : '/'} aria-label="ZvikoLabz home"><Fragment set:html={logo} /><span>ZvikoLabz</span></a>
+<nav aria-label="Main"><a href={h + '#work'}>Work</a><a href={h + '#services'}>Services</a><a href="/prices">Prices</a><a href={h + '#questions'}>Questions</a></nav>
+<div class="end"><a class="q" href="/start">Start a project</a><button id="mb" type="button" aria-expanded="false" aria-controls="menu"><span class="lbl">Menu</span><i aria-hidden="true"><b></b><b></b></i></button></div></header>
+<div id="menu" inert><ul id="ml">{menu.map(([name, href], i) => <li><a href={href} style={`--i:${i}`}><span class="lbl">0{i + 1}</span><span>{name}</span></a></li>)}</ul><footer><Icons /><button id="sw" type="button" class="lbl">Light / Dark</button></footer></div>
+<slot />
+<div class="end-f"><div class="cols"><p>Websites, apps and software for businesses with real work to do.</p>
+<ul><li class="soft">(Pages)</li><li><a href={h + '#work'}>Work</a></li><li><a href={h + '#services'}>Services</a></li><li><a href="/prices">Prices</a></li><li><a href="/start">Start a project</a></li><li><a href="/careers">Careers</a></li></ul>
+<ul><li class="soft">(Guides)</li><li><a href="/free-website-prototype">Free website prototype</a></li><li><a href="/website-design-zimbabwe">Websites in Zimbabwe</a></li><li><a href="/online-store-zimbabwe">Online stores</a></li><li><a href="/salon-websites">Salons</a></li><li><a href="/guesthouse-websites">Guesthouses</a></li></ul>
+<div><span class="soft">(Contact)</span><div class="icos"><Icons /></div></div></div>
+<Fragment set:html={wordmark} />
+{home && <p class="fine">App screens show sample people and data, and the portraits in them are AI-generated. City film built from map data © OpenStreetMap contributors and Overture Maps.</p>}</div>
+<div class="dock"><button id="cb" type="button" aria-label="Chat with ZvikoLabz" aria-expanded="false" aria-controls="chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.500a8.400 8.400 0 01-12.300 7.500L3 21l1.900-5.700A8.400 8.400 0 1121 11.500z"/><path d="M8.500 11.500h.01M12.500 11.500h.01M16.500 11.500h.01"/></svg></button><a class="chip" href={wa('Hi ZvikoLabz! I would like to talk to the founder.')} target="_blank" rel="noopener" aria-label="Talk to the founder on WhatsApp"><i><img src="/apps/founder.webp" alt="" width="46" height="46"></i><span><b>Talk to the founder</b><span class="lbl">Founder · Replies on WhatsApp</span></span></a></div>
+<section id="chat" inert aria-label="Chat"><header><span>Ask ZvikoLabz</span><button id="cx" type="button" aria-label="Close chat">×</button></header><div id="log" aria-live="polite" tabindex="0"></div><div id="qk"></div><form id="cf"><input id="ci" aria-label="Your message" placeholder="Ask a question" autocomplete="off"><button aria-label="Send" set:html={arrow} /></form></section>
+<script>import '../scripts/ui.js';</script>
+</body>
+</html>
