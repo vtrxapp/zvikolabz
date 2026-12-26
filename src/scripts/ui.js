@@ -1,5 +1,6 @@
 // Shared by every page: menu, theme, pointer light, founder chip, chat, enquiry form, footer lettering.
 import { hours, site, wa } from '../data/site.js';
+import { WA } from '../lib/marks.js';
 import { createChat } from './chat-logic.js';
 import { isValidContact } from './contact.js';
 
@@ -33,7 +34,7 @@ const show = (r) => (queue = queue.then(async () => {
   quick.replaceChildren();
   for (const m of r.say) {
     await wait(260); const p = el('p', { textContent: m.text }); log.append(p);
-    if (m.link) { const a = el('a', { textContent: m.link.text, href: m.link.href }); if (/^https/.test(m.link.href)) { a.target = '_blank'; a.rel = 'noopener'; } log.append(a); }
+    if (m.link) { const a = el('a', { textContent: m.link.text, href: m.link.href }); if (/^https/.test(m.link.href)) { a.target = '_blank'; a.rel = 'noopener'; } if (m.link.href.startsWith('https://wa.me/')) a.insertAdjacentHTML('afterbegin', WA); log.append(a); }
     down();
   }
   quick.replaceChildren(...r.quick.map((t) => el('button', { type: 'button', textContent: t, onclick: () => send(t) }))); quick.scrollLeft = 0; down();
