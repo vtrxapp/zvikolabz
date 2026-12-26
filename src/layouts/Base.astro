@@ -46,7 +46,7 @@ const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': [busines
 <body class={cls || undefined}>
 <a class="skip" href={home ? '#top' : '#main'}>Skip to content</a>
 {home && <div id="intro" aria-hidden="true"><i class="ha"></i><i class="hb"></i><div class="lk"><svg viewBox="22 24 76 72" stroke-width="6" stroke-linejoin="round" set:html={PIECES.replaceAll('<path ', '<path pathLength="1" ')} /><span><b>ZvikoLabz</b></span></div></div>}
-<header id="hd" class={home ? 'in' : undefined}><a class="brand" href={home ? '#top' : '/'} aria-label="ZvikoLabz home"><Fragment set:html={logo} /><span>ZvikoLabz</span></a>
+<header id="hd" class={home ? 'film' : undefined}><a class="brand" href={home ? '#top' : '/'} aria-label="ZvikoLabz home"><Fragment set:html={logo} /><span>ZvikoLabz</span></a>
 <nav aria-label="Main"><a href={h + '#work'}>Work</a><a href={h + '#services'}>Services</a><a href="/prices">Prices</a><a href={h + '#questions'}>Questions</a></nav>
 <div class="end"><a class="q" href="/start">Start a project</a><button id="mb" type="button" aria-expanded="false" aria-controls="menu"><span class="lbl">Menu</span><i aria-hidden="true"><b></b><b></b></i></button></div></header>
 <div id="menu" inert><ul id="ml">{menu.map(([name, href], i) => <li><a href={href} style={`--i:${i}`}><span class="lbl">0{i + 1}</span><span>{name}</span></a></li>)}</ul><footer><Icons /><button id="sw" type="button" class="lbl">Light / Dark</button></footer></div>
@@ -56,7 +56,7 @@ const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': [busines
 <ul><li class="soft">(Guides)</li><li><a href="/free-website-prototype">Free website prototype</a></li><li><a href="/website-design-zimbabwe">Websites in Zimbabwe</a></li><li><a href="/online-store-zimbabwe">Online stores</a></li><li><a href="/salon-websites">Salons</a></li><li><a href="/guesthouse-websites">Guesthouses</a></li></ul>
 <div><span class="soft">(Contact)</span><div class="icos"><Icons /></div></div></div>
 <Fragment set:html={wordmark} />
-{home && <p class="fine">App screens show sample people and data, and the portraits in them are AI-generated. City film built from map data © OpenStreetMap contributors and Overture Maps.</p>}</div>
+{home && <p class="fine">App screens show sample people and data, and the portraits in them are AI-generated. Sharing image built from map data © OpenStreetMap contributors and Overture Maps.</p>}</div>
 <div class="dock"><button id="cb" type="button" aria-label="Chat with ZvikoLabz" aria-expanded="false" aria-controls="chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.500a8.400 8.400 0 01-12.300 7.500L3 21l1.900-5.700A8.400 8.400 0 1121 11.500z"/><path d="M8.500 11.500h.01M12.500 11.500h.01M16.500 11.500h.01"/></svg></button><a class="chip" href={wa('Hi ZvikoLabz! I would like to talk to the founder.')} target="_blank" rel="noopener" aria-label="Talk to the founder on WhatsApp"><i><img src="/apps/founder.webp" alt="" width="46" height="46"></i><span><b>Talk to the founder</b><span class="lbl">Founder · Replies on WhatsApp</span></span></a></div>
 <section id="chat" inert aria-label="Chat"><header><span>Ask ZvikoLabz</span><button id="cx" type="button" aria-label="Close chat">×</button></header><div id="log" aria-live="polite" tabindex="0"></div><div id="qk"></div><form id="cf"><input id="ci" aria-label="Your message" placeholder="Ask a question" autocomplete="off"><button aria-label="Send" set:html={arrow} /></form></section>
 <script>import '../scripts/ui.js';</script>

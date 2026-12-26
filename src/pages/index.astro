@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import '../styles/home.css'; // after Base, so homepage styles win
+import Desk from '../components/Desk.astro';
 import Prices from '../components/Prices.astro';
 import Faq from '../components/Faq.astro';
 import Start from '../components/Start.astro';
@@ -14,8 +15,9 @@ const tints = ['#E8674F', '#00A3FF', '#7C6CFF', '#8FB31E'];
 <Base home title="ZvikoLabz: Websites, apps and software for growing businesses" desc="ZvikoLabz designs and builds websites, web apps and mobile apps that make a business easier to run and easier to buy from. See a free website prototype before you pay." schema={[...offers(), faq(homeFaq)]}>
 <script is:inline slot="head" set:html={intro} />
 <main id="top" tabindex="-1">
-<section class="hero dk" id="hero" data-dk><div class="pin"><video class="film" id="film" muted playsinline loop preload="none" poster="/film/harare-0.webp" aria-hidden="true" tabindex="-1"></video><i class="veil"></i>
+<section class="hero" id="hero"><div class="pin">
 <div class="kick"><span>(Web and software studio)</span><span>(Harare, working globally)</span><button id="ps" type="button" class="lbl" hidden>Pause motion</button></div>
+<Desk />
 <h1 aria-label="We turn business problems into useful software."><span aria-hidden="true"><span style="--i:0">We turn business</span></span><span aria-hidden="true"><span style="--i:1">problems into</span></span><span aria-hidden="true"><span style="--i:2"><span class="clk" id="clk"><b>useful software</b></span><i class="dot" id="dot"></i></span></span></h1>
 <div class="foot"><p>ZvikoLabz designs and builds websites, web apps and mobile apps that make a business easier to run and easier to buy from.</p><div class="acts"><a class="btn" href="/start">Start a project<Fragment set:html={arrow} /></a><a class="btn line" href="#work">See the work</a></div></div>
 <i class="wipe b" id="w1"></i><i class="wipe n" id="w2"></i></div></section>

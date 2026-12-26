@@ -1,4 +1,5 @@
-// Homepage only: logo intro, film, scroll scenes and the phone showcase.
+// Homepage only: logo intro, desk, scroll scenes and the phone showcase.
+import { startDesk } from './desk.js';
 const $ = (i) => document.getElementById(i), R = document.documentElement;
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches, small = matchMedia('(max-width:820px)').matches;
 const cl = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), io = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2), sm = (t) => { t = cl(t); return t * t * (3 - 2 * t); };
@@ -32,19 +33,12 @@ if (full || R.classList.contains('i2')) {
   ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach((e) => addEventListener(e, skip, { once: true, passive: true }));
 } else finish();
 
-// ---------- film
-const film = $('film'), ps = $('ps'), port = innerWidth / innerHeight < 0.8; const still = (first) => { film.poster = `/film/harare${port ? '-m' : ''}${first ? '-0' : ''}.webp`; };
-const lite = !!navigator.connection?.saveData;
-let held = calm || lite, seen = true;
-still(!held); // the film's first frame when it is about to play, its best frame when it is not
-// One button stops both the film and the clock words. With reduced motion the words never move.
-const label = () => { ps.textContent = `${held ? 'Play' : 'Pause'} ${calm ? 'film' : 'motion'}`; };
-const play = () => film.play().catch((e) => { if (e.name === 'NotAllowedError') { held = true; still(false); label(); } });
-const load = () => { film.src = port ? '/film/harare-m.mp4' : '/film/harare.mp4'; film.load(); ps.hidden = false; };
-if (!held) { load(); play(); } else ps.hidden = false;
-label();
-ps.onclick = () => { held = !held; label(); if (held) return film.pause(); if (!film.src) load(); play(); };
-new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (held || !film.src) return; seen ? play() : film.pause(); }).observe($('hero'));
+// ---------- opening: the desk sorts itself out once the logo has cleared
+startDesk(calm, full ? 2500 : intro.isConnected ? 1500 : 1200);
+// One button stops the clock words. With reduced motion they never move.
+const ps = $('ps'); let held = false, seen = true;
+ps.hidden = calm; ps.onclick = () => { held = !held; ps.textContent = `${held ? 'Play' : 'Pause'} motion`; };
+new IntersectionObserver(([e]) => { seen = e.isIntersecting; }).observe($('hero'));
 
 // ---------- clock words: each letter of the headline's last line changes like a digit on a digital clock
 const OFFERS = ['useful software', 'websites', 'online stores', 'mobile apps', 'chatbots', 'automation', 'custom tools'];
@@ -113,7 +107,7 @@ const phones = (t) => {
 };
 const draw = (t) => {
   if (!calm) { const a = prog(0); wipe($('w1'), cl(a / 0.82)); wipe($('w2'), cl((a - 0.035) / 0.82)); const b = prog(2); $('slide').style.transform = vw > 820 ? `translate3d(${-b * 75}%,0,0)` : ''; $('bar').style.transform = `scaleX(${b})`; if (gl && near) phones(t); }
-  const at = y + 30, h = $('hd'), inHero = y < box[0][0] + box[0][1] - vh * 0.6 && (calm || prog(0) < 0.5); h.classList.toggle('film', inHero); h.classList.toggle('in', dk.some((e) => { const o = e.offsetTop; return at >= o && at < o + e.offsetHeight; }));
+  const at = y + 30, h = $('hd'), inHero = y < box[0][0] + box[0][1] - vh * 0.6 && (calm || prog(0) < 0.5); h.classList.toggle('film', inHero); h.classList.toggle('in', (!calm && y < box[0][0] + box[0][1] && prog(0) >= 0.5) || dk.some((e) => { const o = e.offsetTop; return at >= o && at < o + e.offsetHeight; }));
 };
 const tick = (t) => { const f = 1 - Math.exp(-(Math.min(50, t - last) || 16) / 85); last = t; y += (scrollY - y) * f; if (Math.abs(scrollY - y) < 0.3) y = scrollY; draw(t); if (y !== scrollY || (near && gl)) requestAnimationFrame(tick); else run = false; };
 const go = () => { if (!run) { run = true; last = performance.now(); requestAnimationFrame(tick); } };
