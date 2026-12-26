@@ -1,5 +1,4 @@
-// Homepage only: logo intro, desk, scroll scenes and the phone showcase.
-import { startDesk } from './desk.js';
+// Homepage only: logo intro, scroll scenes and the phone showcase.
 const $ = (i) => document.getElementById(i), R = document.documentElement;
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches, small = matchMedia('(max-width:820px)').matches;
 const cl = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), io = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2), sm = (t) => { t = cl(t); return t * t * (3 - 2 * t); };
@@ -33,8 +32,6 @@ if (full || R.classList.contains('i2')) {
   ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach((e) => addEventListener(e, skip, { once: true, passive: true }));
 } else finish();
 
-// ---------- opening: the desk sorts itself out once the logo has cleared
-startDesk(calm, full ? 2500 : intro.isConnected ? 1500 : 1200);
 // One button stops the clock words. With reduced motion they never move.
 const ps = $('ps'); let held = false, seen = true;
 ps.hidden = calm; ps.onclick = () => { held = !held; ps.textContent = `${held ? 'Play' : 'Pause'} motion`; };

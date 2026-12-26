@@ -11,7 +11,6 @@ Static site built with Astro. No database. One small server file, `api/agent.js`
 | Chat answers | `src/scripts/chat-logic.js` |
 | Colours, type and layout | `src/styles/base.css` (all pages), `src/styles/home.css` (homepage) |
 | Rotating phones | `src/scripts/showcase.js`, pictures in `public/apps` |
-| Homepage opening (papers that become an app) | `src/components/Desk.astro`, `src/scripts/desk.js` |
 
 ```bash
 npm install
