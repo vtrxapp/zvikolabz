@@ -45,7 +45,7 @@ const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': [busines
 <body class={cls || undefined}>
 <a class="skip" href={home ? '#top' : '#main'}>Skip to content</a>
 {home && <div id="intro" aria-hidden="true"><i class="ha"></i><i class="hb"></i><div class="lk"><svg viewBox="22 24 76 72" stroke-width="6" stroke-linejoin="round" set:html={PIECES.replaceAll('<path ', '<path pathLength="1" ')} /><span><b>ZvikoLabz</b></span></div></div>}
-<header id="hd" class={home ? 'film' : undefined}><a class="brand" href={home ? '#top' : '/'} aria-label="ZvikoLabz home"><Fragment set:html={logo} /><span>ZvikoLabz</span></a>
+<header id="hd" class={home ? 'in' : undefined}><a class="brand" href={home ? '#top' : '/'} aria-label="ZvikoLabz home"><Fragment set:html={logo} /><span>ZvikoLabz</span></a>
 <nav aria-label="Main"><a href={h + '#work'}>Work</a><a href={h + '#services'}>Services</a><a href="/prices">Prices</a><a href={h + '#questions'}>Questions</a></nav>
 <div class="end"><a class="q" href="/start">Start a project</a><button id="mb" type="button" aria-expanded="false" aria-controls="menu"><span class="lbl">Menu</span><i aria-hidden="true"><b></b><b></b></i></button></div></header>
 <div id="menu" inert><ul id="ml">{menu.map(([name, href], i) => <li><a href={href} style={`--i:${i}`}><span class="lbl">0{i + 1}</span><span>{name}</span></a></li>)}</ul><footer><Icons /><button id="sw" type="button" class="lbl">Light / Dark</button></footer></div>

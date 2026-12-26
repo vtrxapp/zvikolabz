@@ -5,6 +5,7 @@ const cl = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), io = (t) => (t < 0.
 if (!calm) R.classList.add('m');
 
 // ---------- logo intro
+window.zlReady = true;
 const intro = $('intro'), full = R.classList.contains('i1');
 const finish = () => { R.classList.remove('i1', 'i2'); intro.remove(); };
 if (full || R.classList.contains('i2')) {
