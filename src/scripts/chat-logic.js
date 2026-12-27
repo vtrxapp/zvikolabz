@@ -9,7 +9,7 @@ const careText = `${care.name} is ${care.price} ${care.period}, with no deposit.
 
 // Order matters: the first match in a group wins.
 const answers = [
-  { g: 'job', re: /\b(jobs?|career|careers|vacanc\w*|hiring|sales agent|commission|work for you)\b/, a: () => ({ text: "We're recruiting commission-based sales agents in Zimbabwe. The details and how to apply are on the careers page.", link: { text: 'See the role', href: '/careers' } }) },
+  { g: 'job', re: /\b(jobs?|career|careers|vacanc\w*|hiring|sales agent|sales rep(resentative)?s?|commission|work for you)\b/, a: () => ({ text: "We're hiring Sales Representatives in Zimbabwe. It's commission-based, and you earn 15% on every sale. The details and how to apply are on the careers page.", link: { text: 'See the role', href: '/careers' } }) },
   { g: 'deposit', re: /\b(deposit|upfront|up front|instal?lments?|milestones?|pay (it )?(later|in parts|half))\b/, a: () => ({ text: `${starter.name} and ${pro.name} need a 50% deposit, with the balance on delivery. ${shop.name} is a ${shop.terms}. ${care.name} needs no deposit, on a 12-month minimum. The website prototype is free.` }) },
   { g: 'payment', re: /\b(ecocash|innbucks|omari|bank transfer|cash|paypal|visa|mastercard|credit card|debit card|payment methods?|how (do|can|would) (i|we) pay|currency|zig|usd)\b/, a: () => ({ text: `${payment} If you need to pay another way, ask us before you start.`, link: human }) },
   { g: 'price', re: /\b(prices?|pricing|cost|costs|how much|charges?|fees?|rates?|budget|expensive|cheap\w*|afford\w*|packages?|plans?|monthly|per month|quote for|quotation)\b/, a: (t) => {

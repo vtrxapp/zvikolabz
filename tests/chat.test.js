@@ -29,7 +29,8 @@ test('answers typed questions before asking for anything', () => {
     ['do you offer support after launch?', /30 days/],
     ['can I speak to a human', /WhatsApp/],
     ['will I be on google?', /Google Business Profile/],
-    ['are you hiring', /sales agents/],
+    ['are you hiring', /Sales Representatives/],
+    ['is the sales rep job open', /15% on every sale/],
     ['what do you do', /websites/],
   ];
   for (const [q, re] of cases) { const a = one(q); assert.match(a, re, q + ' => ' + a); assert.doesNotMatch(a, /your name|number or email/, q); }
