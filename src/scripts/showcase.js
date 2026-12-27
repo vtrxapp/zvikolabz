@@ -36,7 +36,7 @@ export async function start(canvas, { small = false, onReady } = {}) {
   const rims = [-1, 1].map((s) => { const l = new T.PointLight('#fff', 0, 14, 1.6); l.position.set(s * 3.1, s * 0.7, -1.6); scene.add(l); return l; });
 
   const loader = new T.TextureLoader(), aniso = Math.min(8, renderer.capabilities.getMaxAnisotropy());
-  const tex = (n, srgb) => loader.loadAsync(`/apps/${n}.webp`).then((t) => { t.anisotropy = aniso; if (srgb) t.colorSpace = T.SRGBColorSpace; return t; });
+  const tex = (n, srgb) => loader.loadAsync(`/apps/${n}.webp?v=2`).then((t) => { t.anisotropy = aniso; if (srgb) t.colorSpace = T.SRGBColorSpace; return t; });
   const maps = await Promise.all(apps.map(async (a) => { const [A, B, C, I, P] = await Promise.all([tex(a.id + '-a'), tex(a.id + '-b'), tex(a.id + '-c'), tex(a.id + '-i', 1), tex(a.id + '-p', 1)]); return { A, B, C, I, P }; }));
 
   const G = { body: slab(W, H, 0.235, D, 0.03), glass: face(W - 0.03, H - 0.03, 0.22), screen: face(W - 0.1, H - 0.1, 0.185), isle: face(0.37, 0.108, 0.054), bump: slab(0.62, 0.62, 0.17, 0.05, 0.018), ring: new T.CylinderGeometry(0.125, 0.13, 0.05, 32), lens: new T.CircleGeometry(0.096, 32), flash: new T.CircleGeometry(0.034, 20), tile: slab(0.66, 0.66, 0.17, 0.12, 0.022), icon: face(0.63, 0.63, 0.158) };
