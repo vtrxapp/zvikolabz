@@ -85,8 +85,12 @@ if (!calm) {
 const work = $('work'), dk = [...document.querySelectorAll('[data-dk]')], names = [...document.querySelectorAll('.names b')], caps = [...document.querySelectorAll('.cap-i')], tints = [...document.querySelectorAll('.tints i')], tabs = [...document.querySelectorAll('.tabs button')], N = 4;
 let gl = false; if (!calm) try { gl = !!document.createElement('canvas').getContext('webgl2'); } catch { /* flat phones stay */ }
 if (gl) work.classList.add('live');
+// Websites: each window moves to its next screen, rests, then moves on as it passes up the page.
+const webs = [...document.querySelectorAll('.web')].map((e) => ({ e, reels: [...e.querySelectorAll('.reel')].map((r) => [r, r.children.length - 1]), top: 0, h: 0 }));
+const roll = (w) => { const t = cl((y + vh * 0.72 - w.top - w.h * 0.5) / (vh * 0.62)); w.reels.forEach(([r, n]) => { const u = Math.min(n, t * 2), i = Math.min(n - 1, Math.floor(u)); r.style.transform = `translate3d(0,${-100 * (i + io(cl((u - i - 0.2) / 0.6)))}%,0)`; }); };
+if (!calm) { const o = new IntersectionObserver((s) => s.forEach((x) => { if (x.isIntersecting) { x.target.querySelectorAll('img').forEach((m) => { m.loading = 'eager'; }); o.unobserve(x.target); } }), { rootMargin: '100% 0px' }); webs.forEach((w) => o.observe(w.e)); }
 let vw, vh, box, d, y = scrollY, run = false, last = 0, stage = null, near = false, mx = 0, my = 0, tx = 0, ty = 0;
-const measure = () => { vw = R.clientWidth; vh = innerHeight; box = ['hero', 'work', 'approach'].map((i) => { const e = $(i); return [e.offsetTop, e.offsetHeight]; }); let e = $('dot'), x = 0, t = 0; const w = e.offsetWidth, h = e.offsetHeight; while (e && e !== $('hero').firstElementChild) { x += e.offsetLeft; t += e.offsetTop; e = e.offsetParent; } d = [x, t, w, h]; stage?.size(); };
+const measure = () => { vw = R.clientWidth; vh = innerHeight; box = ['hero', 'work', 'approach'].map((i) => { const e = $(i); return [e.offsetTop, e.offsetHeight]; }); webs.forEach((w) => { w.top = w.e.getBoundingClientRect().top + scrollY; w.h = w.e.offsetHeight; }); let e = $('dot'), x = 0, t = 0; const w = e.offsetWidth, h = e.offsetHeight; while (e && e !== $('hero').firstElementChild) { x += e.offsetLeft; t += e.offsetTop; e = e.offsetParent; } d = [x, t, w, h]; stage?.size(); };
 const prog = (i) => cl((y - box[i][0]) / (box[i][1] - vh));
 const wipe = (el, p) => { if (p <= 0) { el.style.display = 'none'; return; } const q = 1 - io(p); el.style.display = 'block'; el.style.clipPath = `inset(${d[1] * q}px ${(vw - d[0] - d[2]) * q}px ${(vh - d[1] - d[3]) * q}px ${d[0] * q}px round ${d[2] * 0.13 * q}px)`; };
 const START = 0.1;
@@ -103,7 +107,7 @@ const phones = (t) => {
   stage?.draw(k, cur, cl((f - 0.24) / 0.17), enter, t / 1000, mx, my);
 };
 const draw = (t) => {
-  if (!calm) { const a = prog(0); wipe($('w1'), cl(a / 0.82)); wipe($('w2'), cl((a - 0.035) / 0.82)); const b = prog(2); $('slide').style.transform = vw > 820 ? `translate3d(${-b * 75}%,0,0)` : ''; $('bar').style.transform = `scaleX(${b})`; if (gl && near) phones(t); }
+  if (!calm) { const a = prog(0); wipe($('w1'), cl(a / 0.82)); wipe($('w2'), cl((a - 0.035) / 0.82)); const b = prog(2); $('slide').style.transform = vw > 820 ? `translate3d(${-b * 75}%,0,0)` : ''; $('bar').style.transform = `scaleX(${b})`; if (gl && near) phones(t); webs.forEach((w) => { if (y + vh > w.top - 200 && y < w.top + w.h + 200) roll(w); }); }
   const at = y + 30, h = $('hd'), inHero = y < box[0][0] + box[0][1] - vh * 0.6 && (calm || prog(0) < 0.5); h.classList.toggle('film', inHero); h.classList.toggle('in', (!calm && y < box[0][0] + box[0][1] && prog(0) >= 0.5) || dk.some((e) => { const o = e.offsetTop; return at >= o && at < o + e.offsetHeight; }));
 };
 const tick = (t) => { const f = 1 - Math.exp(-(Math.min(50, t - last) || 16) / 85); last = t; y += (scrollY - y) * f; if (Math.abs(scrollY - y) < 0.3) y = scrollY; draw(t); if (y !== scrollY || (near && gl)) requestAnimationFrame(tick); else run = false; };

@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import '../styles/home.css'; // after Base, so homepage styles win
 import Prices from '../components/Prices.astro';
+import Sites from '../components/Sites.astro';
 import Faq from '../components/Faq.astro';
 import Start from '../components/Start.astro';
 import intro from '../scripts/intro-head.js?raw';
@@ -25,6 +26,8 @@ const tints = ['#E8674F', '#00A3FF', '#7C6CFF', '#8FB31E'];
 <div class="names" aria-hidden="true">{works.map((w) => <b>{w[1]}</b>)}</div><canvas id="stage" aria-hidden="true"></canvas>
 <div class="caps">{works.map(([id, name, kind, state, text, alt], i) => <article class="cap-i"><figure class="flat"><img class="sc" src={`/apps/${id}-a.webp`} alt={alt} loading="lazy" width="720" height="1558"><img class="ic" src={`/apps/${id}-i.webp`} alt="" loading="lazy" width="320" height="320"></figure><h3>(0{i + 1}) {name}</h3><p>{text}</p><p class="soft">{kind}. {state}</p></article>)}</div>
 <div class="tabs" role="group" aria-label="Choose an app">{works.map((w, i) => <button type="button" data-i={i} aria-label={`Show ${w[1]}`}><img src={`/apps/${w[0]}-i.webp`} alt="" width="44" height="44" loading="lazy"></button>)}</div></div></section>
+
+<Sites />
 
 <section class="say" id="studio"><span class="soft">(The studio)</span><p class="big">Most businesses do not need more technology. They need one thing that works: fewer missed enquiries, less paperwork, and an app people actually open.</p>
 <ul class="facts"><li><b>Free</b><span class="soft">website prototype before you pay</span></li><li><b>3–5 days</b><span class="soft">to a clickable app prototype, with a design sprint</span></li><li><b>30 days</b><span class="soft">of free fixes after an app launch</span></li></ul></section>

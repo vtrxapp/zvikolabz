@@ -8,6 +8,13 @@ export const works = [
   ['vaultex', 'Vaultex', 'Estate gate access', 'Version 1 complete', 'Residents send a code on WhatsApp, the guard checks it, and the manager sees every visit.', 'Visitor pass with a QR code and a six digit gate code'],
 ];
 
+// Pictures: public/apps/<id>-w1 to w3 (desktop) and <id>-m1 to m2 (phone).
+export const sites = [
+  ['vaultex', 'Vaultex website', 'Marketing website', 'In development', 'A 3D estate lights the way from the gate to the front door, then shows what the resident, the guard and the manager each see.', 'Vaultex website with the headline The gate knows who’s coming above a 3D model of a gated estate'],
+  ['vtrx', 'VTRX website', 'Marketing website', 'In development', 'Bold photography, a five step goal finder and a live demo, so people can try the app before they commit to it.', 'VTRX website with the headline Built by you, powered by VTRX over a black and white portrait of an athlete'],
+  ['haven', 'The Haven', 'Guest house website', 'Concept', 'Our idea of what a small guest house deserves: big calm photos, a page for every room and a simple way to ask for dates.', 'The Haven guest house website with the headline A place to arrive, a place to belong over a terrace facing the hills'],
+];
+
 export const services = [
   ['Websites', 'Designed around what your customers came to do, quick on any phone and easy to find.'],
   ['Web applications', 'Bookings, dashboards, customer records and approvals, in one place your team can open anywhere.'],
