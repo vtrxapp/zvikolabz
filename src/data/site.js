@@ -14,13 +14,13 @@ export const wa = (text) => `https://wa.me/${site.waNumber}?text=${encodeURIComp
 export const packages = [
   {
     id: 'starter', group: 'web', name: 'Starter', line: 'Get online',
-    price: '$200', min: 200, period: 'once-off', terms: '50% deposit', bestFor: 'A first website for a small business',
+    price: '$200', min: 200, period: 'once-off', terms: '50% deposit', bestFor: 'A first website for a small business', pages: 'Up to 5 pages',
     cta: 'Choose Starter', ask: "Hi ZvikoLabz! I'm interested in the Starter package (Get online $200).",
     features: ['Up to 5 pages', 'Looks great on every phone', 'A custom domain for the first year', 'WhatsApp contact button', '1 round of changes', 'Google Business Profile set up for you'],
   },
   {
     id: 'professional', group: 'web', name: 'Professional', line: 'Custom build',
-    price: '$350', min: 350, period: 'once-off', terms: '50% deposit', bestFor: 'A larger site with a custom design',
+    price: '$350', min: 350, period: 'once-off', terms: '50% deposit', bestFor: 'A larger site with a custom design', pages: 'Up to 10 pages',
     cta: 'Choose Professional', ask: "Hi ZvikoLabz! I'm interested in the Professional package (Custom build $350).",
     features: ['Custom design, up to 10 pages', 'Set up so people can find you on Google', 'A business email address', '1 round of changes', 'Your link looks good when shared on WhatsApp or Facebook', 'Google Business Profile set up for you'],
   },

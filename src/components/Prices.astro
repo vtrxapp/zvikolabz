@@ -2,4 +2,4 @@
 import { packages } from '../data/site.js';
 const { ids } = Astro.props;
 ---
-<ul class="pr">{packages.filter((p) => !ids || ids.includes(p.id)).map((p) => <li><b>{p.name}<small class="soft">{p.line}</small></b><span class="soft">{p.bestFor}. {p.terms === '$0 deposit' ? 'No deposit' : p.terms}, {p.period}.</span><b>{p.price}</b></li>)}</ul>
+<ul class="pr">{packages.filter((p) => !ids || ids.includes(p.id)).map((p) => <li><b>{p.name}<small class="soft">{p.line}</small></b><span class="soft">{p.bestFor}. {p.pages && `${p.pages}. `}{p.terms === '$0 deposit' ? 'No deposit' : p.terms}, {p.period}.</span><b>{p.price}</b></li>)}</ul>
