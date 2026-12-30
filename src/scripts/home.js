@@ -38,7 +38,7 @@ ps.hidden = calm; ps.onclick = () => { held = !held; ps.textContent = `${held ? 
 new IntersectionObserver(([e]) => { seen = e.isIntersecting; }).observe($('hero'));
 
 // ---------- clock words: each letter of the headline's last line changes like a digit on a digital clock
-const OFFERS = ['useful software', 'websites', 'online stores', 'mobile apps', 'chatbots', 'automation', 'custom tools'];
+const OFFERS = ['useful software', 'websites', 'online stores', 'mobile apps', 'online software', 'chatbots', 'automation', 'custom tools'];
 if (!calm) {
   const clk = $('clk'), now = clk.firstElementChild, dot = $('dot'), REST = 2300, GAP = 38, FALL = 150, LAND = 230, H = 0.47, UP = -0.12, DOWN = 1.12;
   let n = 0, busy = false;
