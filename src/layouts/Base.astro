@@ -13,7 +13,9 @@ const business = {
   priceRange: '$60 to $1,500+', areaServed: 'Worldwide', sameAs: [site.social.facebook, site.social.instagram],
   contactPoint: { '@type': 'ContactPoint', contactType: 'sales', url: site.url + '/start', hoursAvailable: { '@type': 'OpeningHoursSpecification', opens: '08:00:00+02:00', closes: '18:00:00+02:00' } },
 };
-const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': [business, ...schema] }).replace(/</g, '\\u003c');
+// Tells Google the name to show above search results, in place of the web address.
+const website = { '@type': 'WebSite', '@id': site.url + '/#website', name: site.name, alternateName: 'Zviko Labz', url: site.url + '/' };
+const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': [...(home ? [website] : []), business, ...schema] }).replace(/</g, '\\u003c');
 ---
 <!doctype html>
 <html lang="en">
