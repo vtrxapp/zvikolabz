@@ -13,6 +13,8 @@ export const sites = [
   ['vaultex', 'Vaultex website', 'Marketing website', 'In development', 'A 3D estate lights the way from the gate to the front door, then shows what the resident, the guard and the manager each see.', 'Vaultex website with the headline The gate knows who’s coming above a 3D model of a gated estate'],
   ['vtrx', 'VTRX website', 'Marketing website', 'In development', 'Bold photography, a five step goal finder and a live demo, so people can try the app before they commit to it.', 'VTRX website with the headline Built by you, powered by VTRX over a black and white portrait of an athlete'],
   ['haven', 'The Haven', 'Guest house website', 'Concept', 'Our idea of what a small guest house deserves: big calm photos, a page for every room and a simple way to ask for dates.', 'The Haven guest house website with the headline A place to arrive, a place to belong over a terrace facing the hills'],
+  ['mavuno', 'Mavuno Academy', 'School website', 'Concept', 'Parents see what the school stands for, find the right stage for their child and follow five clear steps to apply.', 'Mavuno Academy school website with the headline Where potential becomes possibility over learners talking in a garden'],
+  ['musa', 'MUSA Studio', 'Hair salon website', 'Concept', 'Every style with its price and time, a gallery to choose a look from and a booking that takes five short steps.', 'MUSA Studio hair salon website with the headline Your hair, your expression beside a portrait of a woman with braided hair'],
 ];
 
 export const services = [

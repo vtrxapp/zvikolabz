@@ -3,7 +3,7 @@
 import { sites } from '../data/home.js';
 const reel = (id, view, n, w, h, alt) => Array.from({ length: n }, (_, i) => ({ src: `/apps/${id}-${view}${i + 1}.webp`, w, h, alt: i ? '' : alt }));
 ---
-<section class="sites" id="websites"><div class="head"><h2>Websites we<br>design and build</h2><p class="soft">Two introduce an app to the people who will use it. The third is a concept we made for guest houses.</p></div>
+<section class="sites" id="websites"><div class="head"><h2>Websites we<br>design and build</h2><p class="soft">Two introduce an app to the people who will use it. The others are concepts we made for a guest house, a school and a hair salon.</p></div>
 {sites.map(([id, name, kind, state, text, alt], n) => <article class="site"><div class="web">
 <div class="win"><div class="reel">{reel(id, 'w', 3, 1800, 1125, alt).map((s) => <img src={s.src} alt={s.alt} width={s.w} height={s.h} loading="lazy" decoding="sync">)}</div></div>
 <div class="hand" aria-hidden="true"><div class="reel">{reel(id, 'm', 2, 702, 1519, '').map((s) => <img src={s.src} alt="" width={s.w} height={s.h} loading="lazy" decoding="sync">)}</div></div>
